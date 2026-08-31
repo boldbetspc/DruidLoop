@@ -1,0 +1,13 @@
+{
+  "id": "hard_floor",
+  "displayName": "Hard floor (all diets)",
+  "version": 1,
+  "alwaysApply": true,
+  "banned": [
+    "meat", "chicken", "beef", "pork", "lamb", "turkey", "duck", "veal",
+    "fish", "seafood", "shrimp", "prawn", "crab", "lobster", "anchovy", "tuna", "salmon",
+    "egg", "eggs", "egg white", "egg yolk", "albumin"
+  ],
+  "allowedExceptions": [],
+  "notes": "DruidLoop never allows meat, fish, seafood, or eggs."
+}

@@ -1,0 +1,11 @@
+{
+  "id": "jain",
+  "displayName": "Jain",
+  "version": 1,
+  "banned": [
+    "onion", "garlic", "potato", "carrot", "beet", "beetroot", "radish", "turnip",
+    "ginger", "turmeric root", "yam", "sweet potato", "garlic powder", "onion powder"
+  ],
+  "allowedExceptions": [],
+  "notes": "No underground vegetables; hard floor still applies. Ginger banned in Jain pack."
+}

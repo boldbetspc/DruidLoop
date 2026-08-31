@@ -1,0 +1,16 @@
+{
+  "id": "sattvic",
+  "displayName": "Sattvic",
+  "version": 1,
+  "banned": [
+    "onion", "onions", "garlic", "leek", "shallot", "chives",
+    "alcohol", "wine", "beer", "rum", "vodka",
+    "coffee", "black tea", "green tea", "caffeine",
+    "vinegar", "mushroom", "mushrooms",
+    "blue cheese", "aged cheese"
+  ],
+  "allowedExceptions": [
+    "ginger", "turmeric", "whey", "whey permeate", "milk", "ghee", "butter", "cream", "paneer", "yogurt"
+  ],
+  "notes": "Vedic sattvic; dairy allowed. Ginger is never treated as garlic."
+}

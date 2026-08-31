@@ -1,0 +1,11 @@
+{
+  "id": "lactose_intolerant",
+  "displayName": "Lactose intolerant",
+  "version": 1,
+  "banned": [
+    "milk", "lactose", "whey", "whey permeate", "milk solids", "milk powder",
+    "cream", "ice cream", "condensed milk", "evaporated milk", "buttermilk"
+  ],
+  "allowedExceptions": ["lactose free", "lactose-free", "ghee", "butter oil"],
+  "notes": "Blocks lactose-bearing dairy; ghee often tolerated — refine with user toggle later."
+}

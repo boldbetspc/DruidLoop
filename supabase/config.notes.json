@@ -1,0 +1,4 @@
+{
+  "functions": [],
+  "note": "DruidLoop edge functions live under supabase/functions/. Deploy ONLY new function names. Do not overwrite Eat Sattvic functions unless intentionally versioning."
+}

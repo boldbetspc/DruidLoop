@@ -1,0 +1,8 @@
+{
+  "id": "vegetarian",
+  "displayName": "Vegetarian",
+  "version": 1,
+  "banned": [],
+  "allowedExceptions": ["milk", "cheese", "yogurt", "ghee", "butter", "whey", "honey"],
+  "notes": "Hard floor already blocks flesh and eggs. Dairy and honey allowed."
+}

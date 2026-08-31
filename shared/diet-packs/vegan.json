@@ -1,0 +1,12 @@
+{
+  "id": "vegan",
+  "displayName": "Vegan",
+  "version": 1,
+  "banned": [
+    "milk", "cream", "butter", "ghee", "cheese", "yogurt", "yoghurt", "whey", "casein",
+    "lactose", "honey", "beeswax", "gelatin", "gelatine", "carmine", "shellac",
+    "lard", "tallow", "rennet"
+  ],
+  "allowedExceptions": [],
+  "notes": "No animal products including dairy and honey."
+}

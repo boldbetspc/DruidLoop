@@ -1,0 +1,11 @@
+{
+  "id": "kosher",
+  "displayName": "Kosher (veg)",
+  "version": 1,
+  "banned": [
+    "pork", "shellfish", "shrimp", "crab", "lobster", "gelatin", "lard",
+    "rennet", "carmine"
+  ],
+  "allowedExceptions": [],
+  "notes": "Meat already blocked by hard floor. Pack focuses on common non-kosher additives; full hechsher is Phase 2."
+}

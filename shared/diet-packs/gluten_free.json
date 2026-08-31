@@ -1,0 +1,11 @@
+{
+  "id": "gluten_free",
+  "displayName": "Gluten free",
+  "version": 1,
+  "banned": [
+    "wheat", "barley", "rye", "malt", "semolina", "couscous", "spelt", "kamut",
+    "triticale", "gluten", "wheat flour", "bread crumbs", "breadcrumbs", "seitan"
+  ],
+  "allowedExceptions": ["gluten free", "gluten-free", "rice", "corn", "oat" ],
+  "notes": "Oats: only allow if labeled gluten-free (server may refine later)."
+}

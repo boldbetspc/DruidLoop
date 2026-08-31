@@ -1,0 +1,12 @@
+{
+  "id": "veg_keto",
+  "displayName": "Veg-Keto",
+  "version": 1,
+  "banned": [
+    "sugar", "sucrose", "glucose", "fructose", "high fructose corn syrup",
+    "wheat", "rice", "potato", "corn", "oat", "barley", "bread", "pasta",
+    "honey", "maple syrup", "maltodextrin"
+  ],
+  "allowedExceptions": ["stevia", "erythritol", "monk fruit", "cheese", "cream", "butter", "ghee"],
+  "notes": "Vegetarian keto heuristics on labels; not a nutrition calculator. Dairy allowed unless combined with vegan."
+}
