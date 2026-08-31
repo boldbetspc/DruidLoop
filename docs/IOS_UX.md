@@ -1,11 +1,14 @@
-# DruidLoop UX (reimagined for iOS)
+# DruidLoop UX
 
-Not a web port. Native loops:
+## Home (one composition)
+- Brand + orb + one line (“Eat within your loop.”)
+- Active diets as a single quiet line
+- **Two CTAs only:** Check my food · Cook with me
+- Optional: How diets work
 
-1. **Guide** — orb + intent field + quick tiles (routes to Check/Cook journeys)
-2. **Check** — Photo (analyze-food) · Barcode (Vision + OFF + multi-diet) · Menu URL (process-menu)
-3. **Cook** — Photo pipeline · Voice/text co-create · Fridge list · Grandma · Fridge health
-4. **Bank** — local cache + save-recipe-to-bank when signed in
-5. **You** — multi-diet prefs + auth (same Supabase)
+## Progressive journeys
+1. Check → photo / barcode / menu  
+2. Cook → photo / voice / fridge / grandma (+ freshness link)
 
-Hard floor on every path. Existing Eat Sattvic edge functions called as-is; `check-diet-compliance` is additive.
+## Tabs
+Home · Bank · You — Check/Cook are stack journeys, not separate tab dumps.

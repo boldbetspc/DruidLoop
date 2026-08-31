@@ -11,20 +11,8 @@ struct AppShellView: View {
                         RouteDestination(route: route)
                     }
             }
-            .tabItem { Label("Guide", systemImage: "sparkles") }
-            .tag(AppRouter.Tab.guide)
-
-            NavigationStack {
-                CheckHubView()
-            }
-            .tabItem { Label("Check", systemImage: "viewfinder") }
-            .tag(AppRouter.Tab.check)
-
-            NavigationStack {
-                CookHubView()
-            }
-            .tabItem { Label("Cook", systemImage: "fork.knife") }
-            .tag(AppRouter.Tab.cook)
+            .tabItem { Label("Home", systemImage: "leaf.fill") }
+            .tag(AppRouter.Tab.home)
 
             NavigationStack {
                 RecipeBankView()
@@ -49,6 +37,8 @@ struct RouteDestination: View {
 
     var body: some View {
         switch route {
+        case .checkPaths: CheckJourneyView()
+        case .cookPaths: CookJourneyView()
         case .checkPhoto: PhotoCheckView()
         case .checkBarcode: BarcodeCheckView()
         case .checkMenu: MenuCheckView()

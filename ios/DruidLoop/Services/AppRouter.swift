@@ -2,6 +2,8 @@ import Foundation
 import SwiftUI
 
 enum AppRoute: Hashable {
+    case checkPaths
+    case cookPaths
     case checkPhoto
     case checkBarcode
     case checkMenu
@@ -17,34 +19,21 @@ enum AppRoute: Hashable {
 @MainActor
 final class AppRouter: ObservableObject {
     @Published var path = NavigationPath()
-    @Published var selectedTab: Tab = .guide
-    @Published var pendingBarcodeOpen = false
+    @Published var selectedTab: Tab = .home
 
     enum Tab: Hashable {
-        case guide, check, cook, bank, profile
+        case home, bank, profile
     }
 
+    /// Always push on the Home stack — journeys live in one flow, not scattered tabs.
     func open(_ route: AppRoute) {
-        switch route {
-        case .checkPhoto, .checkBarcode, .checkMenu:
-            selectedTab = .check
-        case .cookPhoto, .cookVoice, .cookFridge, .cookGrandma:
-            selectedTab = .cook
-        case .recipeBank:
-            selectedTab = .bank
-        case .freshness:
-            selectedTab = .cook
-        case .learn:
-            selectedTab = .guide
-        }
+        selectedTab = .home
         path.append(route)
-        if route == .checkBarcode {
-            pendingBarcodeOpen = true
-        }
     }
 
-    func resetStack() {
+    func resetToHome() {
         path = NavigationPath()
+        selectedTab = .home
     }
 }
 
@@ -62,7 +51,6 @@ final class AuthStore: ObservableObject {
         if let token = UserDefaults.standard.string(forKey: tokenKey), !token.isEmpty {
             isSignedIn = true
             email = UserDefaults.standard.string(forKey: emailKey) ?? ""
-            // Defer actor hop — never block App init
             let captured = token
             Task { @MainActor in
                 await SupabaseClient.shared.setAccessToken(captured)

@@ -1,160 +1,305 @@
 import SwiftUI
 
-/// Reimagined AI home — orb + intent field + glance tiles (not a web chat clone).
+/// One composition: brand + one line + two journeys. Paths appear after you choose.
 struct GuideHomeView: View {
     @EnvironmentObject private var prefs: PrefsStore
     @EnvironmentObject private var router: AppRouter
-    @State private var intent = ""
-    @State private var agentLine = "What do you want to check or cook?"
-    @FocusState private var focused: Bool
+    @State private var appear = false
+
+    private var dietLine: String {
+        prefs.selected.map(\.title).sorted().joined(separator: " · ")
+    }
 
     var body: some View {
         ZStack {
             MeshBackdrop()
-            ScrollView {
-                VStack(alignment: .leading, spacing: 22) {
-                    HStack {
-                        VStack(alignment: .leading, spacing: 4) {
-                            Text("DruidLoop")
-                                .font(.system(size: 28, weight: .bold, design: .rounded))
-                                .foregroundStyle(DL.ink)
-                            Text("Live diets")
-                                .font(DL.caption)
-                                .foregroundStyle(DL.muted)
-                        }
-                        Spacer()
-                        NeuralOrb(size: 56)
-                    }
 
-                    ScrollView(.horizontal, showsIndicators: false) {
-                        HStack(spacing: 8) {
-                            ForEach(Array(prefs.selected).sorted(by: { $0.title < $1.title })) { pack in
-                                PackChip(title: pack.title)
-                            }
-                        }
-                    }
+            VStack(spacing: 0) {
+                Spacer(minLength: 12)
 
-                    GlassCard {
-                        Text(agentLine)
-                            .font(.system(.body, design: .rounded).weight(.medium))
-                            .foregroundStyle(DL.ink)
-                            .animation(.easeOut(duration: 0.25), value: agentLine)
-                    }
+                VStack(spacing: 20) {
+                    NeuralOrb(size: 96)
+                        .scaleEffect(appear ? 1 : 0.86)
+                        .opacity(appear ? 1 : 0)
 
-                    // Intent composer
-                    HStack(spacing: 10) {
-                        TextField("Check this… cook from photo…", text: $intent)
-                            .focused($focused)
-                            .textInputAutocapitalization(.sentences)
-                            .padding(14)
-                            .background(RoundedRectangle(cornerRadius: 14).fill(DL.surfaceElevated))
-                            .foregroundStyle(DL.ink)
-                        Button {
-                            route(intent)
-                        } label: {
-                            Image(systemName: "arrow.up.circle.fill")
-                                .font(.system(size: 34))
-                                .foregroundStyle(DL.accent)
-                        }
-                        .disabled(intent.trimmingCharacters(in: .whitespaces).isEmpty)
-                    }
+                    Text("DruidLoop")
+                        .font(.system(size: 40, weight: .bold, design: .rounded))
+                        .foregroundStyle(DL.ink)
+                        .opacity(appear ? 1 : 0)
+                        .offset(y: appear ? 0 : 8)
 
-                    Text("Quick loops")
-                        .font(.system(.subheadline, design: .rounded).weight(.semibold))
+                    Text("Eat within your loop.")
+                        .font(.system(.title3, design: .rounded).weight(.medium))
                         .foregroundStyle(DL.muted)
+                        .opacity(appear ? 1 : 0)
 
-                    LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 12) {
-                        ActionTile(title: "Scan barcode", symbol: "barcode.viewfinder", tint: DL.accent) {
-                            router.open(.checkBarcode)
-                        }
-                        ActionTile(title: "Photo check", symbol: "camera.viewfinder", tint: DL.pass) {
-                            router.open(.checkPhoto)
-                        }
-                        ActionTile(title: "Cook from photo", symbol: "carrot.fill", tint: DL.warn) {
-                            router.open(.cookPhoto)
-                        }
-                        ActionTile(title: "Voice cook", symbol: "waveform", tint: Color.cyan) {
-                            router.open(.cookVoice)
-                        }
-                        ActionTile(title: "Menu URL", symbol: "link", tint: DL.accentDeep) {
-                            router.open(.checkMenu)
-                        }
-                        ActionTile(title: "Fridge health", symbol: "refrigerator", tint: DL.warn) {
-                            router.open(.freshness)
-                        }
-                        ActionTile(title: "Grandma mode", symbol: "heart.circle", tint: DL.danger.opacity(0.85)) {
-                            router.open(.cookGrandma)
-                        }
-                        ActionTile(title: "Learn diets", symbol: "book", tint: DL.muted) {
-                            router.open(.learn)
-                        }
+                    if !dietLine.isEmpty {
+                        Text(dietLine)
+                            .font(.system(.caption, design: .rounded).weight(.semibold))
+                            .foregroundStyle(DL.accent.opacity(0.9))
+                            .multilineTextAlignment(.center)
+                            .padding(.horizontal, 28)
+                            .opacity(appear ? 1 : 0)
                     }
                 }
-                .padding(20)
-                .padding(.bottom, 28)
+                .frame(maxWidth: .infinity)
+
+                Spacer()
+
+                VStack(spacing: 14) {
+                    Text(AppConfig.hardFloorLine)
+                        .font(.system(.caption2, design: .rounded))
+                        .foregroundStyle(DL.muted.opacity(0.85))
+                        .multilineTextAlignment(.center)
+                        .padding(.horizontal, 24)
+
+                    HeroPathButton(
+                        title: "Check my food",
+                        subtitle: "Photo, barcode, or menu",
+                        symbol: "viewfinder",
+                        emphasized: true
+                    ) {
+                        router.open(.checkPaths)
+                    }
+
+                    HeroPathButton(
+                        title: "Cook with me",
+                        subtitle: "Photo, voice, fridge, grandma",
+                        symbol: "fork.knife",
+                        emphasized: false
+                    ) {
+                        router.open(.cookPaths)
+                    }
+
+                    Button {
+                        router.open(.learn)
+                    } label: {
+                        Text("How diets work")
+                            .font(.system(.footnote, design: .rounded).weight(.medium))
+                            .foregroundStyle(DL.muted)
+                    }
+                    .padding(.top, 4)
+                }
+                .padding(.horizontal, 22)
+                .padding(.bottom, 20)
+                .opacity(appear ? 1 : 0)
+                .offset(y: appear ? 0 : 16)
             }
         }
         .navigationBarHidden(true)
-    }
-
-    private func route(_ raw: String) {
-        let q = raw.lowercased()
-        focused = false
-        intent = ""
-        if q.contains("barcode") || q.contains("upc") || q.range(of: #"^\d{8,14}$"#, options: .regularExpression) != nil {
-            agentLine = "Opening scanner…"
-            router.open(.checkBarcode)
-        } else if q.contains("menu") || q.contains("restaurant") {
-            agentLine = "Paste a menu link…"
-            router.open(.checkMenu)
-        } else if q.contains("fridge") || q.contains("fresh") {
-            agentLine = "Let’s scan your fridge…"
-            router.open(.freshness)
-        } else if q.contains("voice") || q.contains("speak") {
-            agentLine = "Describe the dish…"
-            router.open(.cookVoice)
-        } else if q.contains("grandma") {
-            router.open(.cookGrandma)
-        } else if q.contains("cook") || q.contains("recipe") || q.contains("photo") {
-            agentLine = "Show me the kitchen…"
-            router.open(.cookPhoto)
-        } else if q.contains("learn") || q.contains("what is") {
-            router.open(.learn)
-        } else {
-            agentLine = "Let’s check that food…"
-            router.open(.checkPhoto)
+        .onAppear {
+            withAnimation(.spring(response: 0.55, dampingFraction: 0.86)) {
+                appear = true
+            }
         }
     }
 }
 
-struct ActionTile: View {
+struct HeroPathButton: View {
     let title: String
+    let subtitle: String
     let symbol: String
-    var tint: Color = DL.accent
+    var emphasized: Bool = true
     var action: () -> Void
 
     var body: some View {
         Button(action: action) {
-            VStack(alignment: .leading, spacing: 14) {
-                Image(systemName: symbol)
-                    .font(.system(size: 22, weight: .semibold))
-                    .foregroundStyle(tint)
-                Text(title)
-                    .font(.system(.subheadline, design: .rounded).weight(.semibold))
-                    .foregroundStyle(DL.ink)
-                    .multilineTextAlignment(.leading)
+            HStack(spacing: 16) {
+                ZStack {
+                    Circle()
+                        .fill(emphasized ? DL.bg.opacity(0.2) : DL.accent.opacity(0.14))
+                        .frame(width: 48, height: 48)
+                    Image(systemName: symbol)
+                        .font(.system(size: 20, weight: .semibold))
+                        .foregroundStyle(emphasized ? DL.bg : DL.accent)
+                }
+
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(title)
+                        .font(.system(.headline, design: .rounded).weight(.semibold))
+                        .foregroundStyle(emphasized ? DL.bg : DL.ink)
+                    Text(subtitle)
+                        .font(.system(.caption, design: .rounded))
+                        .foregroundStyle(emphasized ? DL.bg.opacity(0.7) : DL.muted)
+                }
+
+                Spacer()
+
+                Image(systemName: "arrow.right")
+                    .font(.system(size: 14, weight: .bold))
+                    .foregroundStyle(emphasized ? DL.bg.opacity(0.7) : DL.muted)
             }
-            .frame(maxWidth: .infinity, minHeight: 96, alignment: .topLeading)
-            .padding(14)
+            .padding(.horizontal, 18)
+            .padding(.vertical, 18)
             .background(
-                RoundedRectangle(cornerRadius: 18, style: .continuous)
-                    .fill(DL.surface.opacity(0.92))
+                RoundedRectangle(cornerRadius: 20, style: .continuous)
+                    .fill(emphasized ? DL.accent : DL.surface)
                     .overlay(
-                        RoundedRectangle(cornerRadius: 18, style: .continuous)
-                            .strokeBorder(DL.ink.opacity(0.06), lineWidth: 1)
+                        RoundedRectangle(cornerRadius: 20, style: .continuous)
+                            .strokeBorder(emphasized ? Color.clear : DL.ink.opacity(0.08), lineWidth: 1)
                     )
             )
         }
-        .buttonStyle(.plain)
+        .buttonStyle(PressScaleStyle())
+    }
+}
+
+struct PressScaleStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .scaleEffect(configuration.isPressed ? 0.98 : 1)
+            .animation(.spring(response: 0.28, dampingFraction: 0.7), value: configuration.isPressed)
+    }
+}
+
+// MARK: - Journey choosers (only after Check / Cook)
+
+struct CheckJourneyView: View {
+    @EnvironmentObject private var router: AppRouter
+
+    var body: some View {
+        JourneyScaffold(
+            title: "Check my food",
+            line: "How do you want to check it?"
+        ) {
+            JourneyOption(
+                title: "Take or pick a photo",
+                subtitle: "Plate, label, or packaging",
+                symbol: "camera.fill"
+            ) { router.open(.checkPhoto) }
+
+            JourneyOption(
+                title: "Scan a barcode",
+                subtitle: "Instant product ingredients",
+                symbol: "barcode.viewfinder"
+            ) { router.open(.checkBarcode) }
+
+            JourneyOption(
+                title: "Restaurant menu link",
+                subtitle: "Dishes + what to ask the waiter",
+                symbol: "link"
+            ) { router.open(.checkMenu) }
+        }
+    }
+}
+
+struct CookJourneyView: View {
+    @EnvironmentObject private var router: AppRouter
+
+    var body: some View {
+        JourneyScaffold(
+            title: "Cook with me",
+            line: "Pick a way to start cooking."
+        ) {
+            JourneyOption(
+                title: "From a photo",
+                subtitle: "Ingredients → recipes + videos",
+                symbol: "camera.macro"
+            ) { router.open(.cookPhoto) }
+
+            JourneyOption(
+                title: "By voice or text",
+                subtitle: "Describe a dish — we co-create",
+                symbol: "waveform"
+            ) { router.open(.cookVoice) }
+
+            JourneyOption(
+                title: "From the fridge",
+                subtitle: "List what you have",
+                symbol: "refrigerator.fill"
+            ) { router.open(.cookFridge) }
+
+            JourneyOption(
+                title: "Grandma mode",
+                subtitle: "Warm co-create + plated image",
+                symbol: "heart.fill"
+            ) { router.open(.cookGrandma) }
+
+            Button {
+                router.open(.freshness)
+            } label: {
+                Text("Or score fridge freshness first")
+                    .font(.system(.footnote, design: .rounded).weight(.medium))
+                    .foregroundStyle(DL.muted)
+                    .frame(maxWidth: .infinity)
+                    .padding(.top, 8)
+            }
+        }
+    }
+}
+
+struct JourneyScaffold<Content: View>: View {
+    let title: String
+    let line: String
+    @ViewBuilder var content: Content
+    @State private var show = false
+
+    var body: some View {
+        ZStack {
+            MeshBackdrop(intensity: 0.7)
+            ScrollView {
+                VStack(alignment: .leading, spacing: 18) {
+                    Text(title)
+                        .font(.system(size: 32, weight: .bold, design: .rounded))
+                        .foregroundStyle(DL.ink)
+                    Text(line)
+                        .font(.system(.body, design: .rounded))
+                        .foregroundStyle(DL.muted)
+                        .padding(.bottom, 6)
+
+                    content
+                        .opacity(show ? 1 : 0)
+                        .offset(y: show ? 0 : 12)
+                }
+                .padding(22)
+                .padding(.top, 8)
+            }
+        }
+        .navigationBarTitleDisplayMode(.inline)
+        .onAppear {
+            withAnimation(.spring(response: 0.45, dampingFraction: 0.88).delay(0.05)) {
+                show = true
+            }
+        }
+    }
+}
+
+struct JourneyOption: View {
+    let title: String
+    let subtitle: String
+    let symbol: String
+    var action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            HStack(spacing: 14) {
+                ZStack {
+                    RoundedRectangle(cornerRadius: 14, style: .continuous)
+                        .fill(DL.accent.opacity(0.14))
+                        .frame(width: 48, height: 48)
+                    Image(systemName: symbol)
+                        .foregroundStyle(DL.accent)
+                        .font(.system(size: 18, weight: .semibold))
+                }
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(title)
+                        .font(.system(.headline, design: .rounded))
+                        .foregroundStyle(DL.ink)
+                    Text(subtitle)
+                        .font(.caption)
+                        .foregroundStyle(DL.muted)
+                }
+                Spacer()
+                Image(systemName: "chevron.right")
+                    .font(.caption.weight(.bold))
+                    .foregroundStyle(DL.muted)
+            }
+            .padding(16)
+            .background(
+                RoundedRectangle(cornerRadius: 18, style: .continuous)
+                    .fill(DL.surface)
+            )
+        }
+        .buttonStyle(PressScaleStyle())
     }
 }
