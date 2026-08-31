@@ -97,40 +97,130 @@ struct SecondaryButtonStyle: ButtonStyle {
     }
 }
 
-struct NeuralOrb: View {
-    var size: CGFloat = 88
+/// Larger emblem: mistletoe leaf cluster + golden Getafix-style sickle.
+struct DruidEmblem: View {
+    var size: CGFloat = 140
     var active: Bool = true
     @State private var pulse = false
+    @State private var shimmer = false
+
+    private var gold: Color { Color(red: 0.92, green: 0.74, blue: 0.28) }
+    private var goldDeep: Color { Color(red: 0.72, green: 0.52, blue: 0.12) }
 
     var body: some View {
         ZStack {
             Circle()
-                .fill(DL.accent.opacity(0.15))
-                .frame(width: size * 1.45, height: size * 1.45)
-                .scaleEffect(pulse && active ? 1.08 : 0.92)
+                .fill(DL.accent.opacity(0.12))
+                .frame(width: size * 1.55, height: size * 1.55)
+                .scaleEffect(pulse && active ? 1.06 : 0.94)
+
             Circle()
                 .fill(
                     RadialGradient(
-                        colors: [DL.accent.opacity(0.9), DL.accentDeep.opacity(0.4), .clear],
+                        colors: [DL.accentDeep.opacity(0.55), DL.accent.opacity(0.25), .clear],
                         center: .center,
-                        startRadius: 4,
-                        endRadius: size * 0.7
+                        startRadius: 8,
+                        endRadius: size * 0.72
                     )
                 )
                 .frame(width: size, height: size)
-                .overlay(
-                    Circle()
-                        .strokeBorder(DL.ink.opacity(0.12), lineWidth: 1)
+
+            Circle()
+                .strokeBorder(
+                    LinearGradient(colors: [gold.opacity(0.55), DL.accent.opacity(0.35)], startPoint: .topLeading, endPoint: .bottomTrailing),
+                    lineWidth: 2
                 )
-            Image(systemName: "leaf.fill")
-                .font(.system(size: size * 0.32, weight: .semibold))
-                .foregroundStyle(DL.bg.opacity(0.85))
+                .frame(width: size * 0.92, height: size * 0.92)
+
+            // Leaf bouquet (mistletoe / oak feel)
+            ZStack {
+                leaf(angle: -48, scale: 0.92, opacity: 0.75)
+                leaf(angle: -22, scale: 1.05, opacity: 0.95)
+                leaf(angle: 8, scale: 1.12, opacity: 1)
+                leaf(angle: 36, scale: 0.98, opacity: 0.88)
+                leaf(angle: 58, scale: 0.82, opacity: 0.7)
+                // Smaller filler leaves
+                Image(systemName: "leaf.fill")
+                    .font(.system(size: size * 0.14, weight: .bold))
+                    .foregroundStyle(DL.accent.opacity(0.85))
+                    .rotationEffect(.degrees(-70))
+                    .offset(x: -size * 0.18, y: size * 0.06)
+                Image(systemName: "leaf.fill")
+                    .font(.system(size: size * 0.12, weight: .bold))
+                    .foregroundStyle(DL.accentDeep.opacity(0.9))
+                    .rotationEffect(.degrees(78))
+                    .offset(x: size * 0.2, y: size * 0.08)
+            }
+            .offset(y: -size * 0.04)
+
+            // Golden sickle (Getafix-inspired curve)
+            GoldenSickle()
+                .stroke(
+                    LinearGradient(colors: [gold, goldDeep, gold.opacity(0.85)], startPoint: .top, endPoint: .bottom),
+                    style: StrokeStyle(lineWidth: max(3, size * 0.045), lineCap: .round, lineJoin: .round)
+                )
+                .frame(width: size * 0.55, height: size * 0.55)
+                .rotationEffect(.degrees(shimmer ? -8 : 6))
+                .offset(x: size * 0.22, y: size * 0.18)
+                .shadow(color: gold.opacity(0.45), radius: 6, y: 2)
         }
+        .frame(width: size * 1.55, height: size * 1.55)
         .onAppear {
-            withAnimation(.easeInOut(duration: 1.8).repeatForever(autoreverses: true)) {
+            withAnimation(.easeInOut(duration: 2.2).repeatForever(autoreverses: true)) {
                 pulse = true
             }
+            withAnimation(.easeInOut(duration: 3.4).repeatForever(autoreverses: true)) {
+                shimmer = true
+            }
         }
+    }
+
+    private func leaf(angle: Double, scale: CGFloat, opacity: Double) -> some View {
+        Image(systemName: "leaf.fill")
+            .font(.system(size: size * 0.28 * scale, weight: .semibold))
+            .foregroundStyle(
+                LinearGradient(
+                    colors: [DL.accent.opacity(opacity), DL.accentDeep.opacity(opacity)],
+                    startPoint: .top,
+                    endPoint: .bottom
+                )
+            )
+            .rotationEffect(.degrees(angle))
+            .offset(y: -size * 0.02)
+    }
+}
+
+/// Crescent sickle path — handle + curved blade.
+struct GoldenSickle: Shape {
+    func path(in rect: CGRect) -> Path {
+        var p = Path()
+        let w = rect.width
+        let h = rect.height
+        // Handle
+        p.move(to: CGPoint(x: w * 0.18, y: h * 0.88))
+        p.addLine(to: CGPoint(x: w * 0.42, y: h * 0.55))
+        // Blade crescent
+        p.addCurve(
+            to: CGPoint(x: w * 0.88, y: h * 0.22),
+            control1: CGPoint(x: w * 0.55, y: h * 0.28),
+            control2: CGPoint(x: w * 0.78, y: h * 0.12)
+        )
+        p.addCurve(
+            to: CGPoint(x: w * 0.48, y: h * 0.48),
+            control1: CGPoint(x: w * 0.72, y: h * 0.38),
+            control2: CGPoint(x: w * 0.58, y: h * 0.42)
+        )
+        return p
+    }
+}
+
+/// Compact orb still used in loading states.
+struct NeuralOrb: View {
+    var size: CGFloat = 88
+    var active: Bool = true
+
+    var body: some View {
+        DruidEmblem(size: size, active: active)
     }
 }
 

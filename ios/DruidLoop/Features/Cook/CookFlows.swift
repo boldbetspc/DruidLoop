@@ -1,61 +1,55 @@
 import SwiftUI
 import PhotosUI
 
-struct CookHubView: View {
-    var body: some View {
-        ZStack {
-            MeshBackdrop(intensity: 0.65)
-            ScrollView {
-                VStack(alignment: .leading, spacing: 18) {
-                    Text("Cook")
-                        .font(DL.display)
-                        .foregroundStyle(DL.ink)
-                    Text("Same AI cook stack as Eat Sattvic — reimagined for iPhone, filtered by your diet loop.")
-                        .font(DL.body)
-                        .foregroundStyle(DL.muted)
-
-                    NavigationLink { PhotoCookView() } label: {
-                        HubRow(title: "From a photo", subtitle: "Extract ingredients → recipes + YouTube", symbol: "camera.macro")
-                    }
-                    NavigationLink { VoiceCookView() } label: {
-                        HubRow(title: "By voice / text", subtitle: "Co-create a dish, then refine", symbol: "mic.fill")
-                    }
-                    NavigationLink { FridgeCookView() } label: {
-                        HubRow(title: "From fridge list", subtitle: "Type what you have → cook", symbol: "refrigerator.fill")
-                    }
-                    NavigationLink { GrandmaCookView() } label: {
-                        HubRow(title: "Grandma mode", subtitle: "Warm co-create + plated image", symbol: "heart.fill")
-                    }
-                    NavigationLink { FreshnessView() } label: {
-                        HubRow(title: "Fridge health", subtitle: "Photo → freshness scores", symbol: "leaf.arrow.triangle.circlepath")
-                    }
-                }
-                .padding(20)
-            }
-        }
-    }
-}
+// MARK: - Photo → Recipe (auto AI pipeline)
 
 struct PhotoCookView: View {
     @EnvironmentObject private var prefs: PrefsStore
     @State private var item: PhotosPickerItem?
     @State private var preview: UIImage?
-    @State private var phase = "Idle"
+    @State private var phase = ""
     @State private var loading = false
     @State private var error: String?
     @State private var ingredients: [String] = []
-    @State private var recipes: [EdgeAPI.GeneratedRecipe] = []
-    @State private var tips: [String: [String]] = [:]
+    @State private var sessions: [CookedRecipeSession] = []
     @State private var videos: [EdgeAPI.YoutubeVideo] = []
     @State private var showCamera = false
+    @State private var selectedRecipe: CookedRecipeSession?
 
     var body: some View {
         cookScroll {
+            guideCard(
+                "Snap your ingredients — I’ll extract them, compose diet-safe recipes, and plate a chef-grade photo."
+            )
+
             if let preview {
                 Image(uiImage: preview)
                     .resizable().scaledToFill()
                     .frame(height: 200).clipped()
                     .clipShape(RoundedRectangle(cornerRadius: 20))
+                    .overlay(alignment: .topTrailing) {
+                        if loading {
+                            Text("AI working…")
+                                .font(.caption2.weight(.bold))
+                                .padding(8)
+                                .background(.ultraThinMaterial, in: Capsule())
+                                .padding(10)
+                        }
+                    }
+            } else {
+                RoundedRectangle(cornerRadius: 20)
+                    .fill(DL.surface)
+                    .frame(height: 160)
+                    .overlay(
+                        VStack(spacing: 8) {
+                            Image(systemName: "camera.macro")
+                                .font(.largeTitle)
+                                .foregroundStyle(DL.accent)
+                            Text("Add a kitchen photo to start")
+                                .font(.caption)
+                                .foregroundStyle(DL.muted)
+                        }
+                    )
             }
 
             HStack {
@@ -67,101 +61,222 @@ struct PhotoCookView: View {
                 }.buttonStyle(SecondaryButtonStyle())
             }
 
-            if preview != nil {
-                Button {
-                    Task { await runPipeline() }
-                } label: {
-                    if loading {
-                        HStack { ProgressView().tint(DL.bg); Text(phase) }
-                    } else {
-                        Text("Compose recipes")
-                    }
-                }
-                .buttonStyle(PrimaryButtonStyle(enabled: !loading))
-                .disabled(loading)
+            if loading {
+                AIPhaseBanner(phase: phase)
             }
 
             if !ingredients.isEmpty {
                 GlassCard {
-                    Text("Detected").font(.caption.weight(.semibold)).foregroundStyle(DL.muted)
-                    Text(ingredients.joined(separator: " · ")).foregroundStyle(DL.ink).font(.subheadline)
+                    Text("Detected ingredients")
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(DL.muted)
+                    FlowIngredientChips(items: ingredients)
+                    Text("Edit by removing text isn’t required — AI continues automatically.")
+                        .font(.caption2)
+                        .foregroundStyle(DL.muted.opacity(0.8))
+                        .padding(.top, 4)
                 }
             }
 
-            if let error { Text(error).foregroundStyle(DL.danger).font(.footnote) }
+            if let error {
+                Text(error).foregroundStyle(DL.danger).font(.footnote)
+            }
 
-            ForEach(recipes) { recipe in
-                RecipeDetailCard(
-                    recipe: recipe,
-                    tips: tips[recipe.title] ?? [],
-                    videos: videos,
-                    onSave: { Task { try? await EdgeAPI.saveRecipeToBank(recipe: recipe, pathway: "photo") } }
-                )
+            ForEach(sessions) { session in
+                Button {
+                    selectedRecipe = session
+                } label: {
+                    recipePreviewRow(session)
+                }
+                .buttonStyle(.plain)
+            }
+
+            if !videos.isEmpty && !sessions.isEmpty {
+                GlassCard {
+                    Text("From trusted channels")
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(DL.muted)
+                    ForEach(videos.prefix(3)) { video in
+                        if let urlStr = video.url ?? video.videoId.map({ "https://www.youtube.com/watch?v=\($0)" }),
+                           let url = URL(string: urlStr) {
+                            Link(destination: url) {
+                                Label(video.title ?? "Video", systemImage: "play.rectangle.fill")
+                                    .font(.caption.weight(.semibold))
+                                    .foregroundStyle(DL.accent)
+                            }
+                        }
+                    }
+                }
             }
         }
-        .navigationTitle("Photo cook")
-        .onChange(of: item) { _, new in
-            Task {
-                if let new, let data = try? await new.loadTransferable(type: Data.self),
-                   let img = UIImage(data: data) {
-                    preview = img
-                }
+        .navigationTitle("Photo → Recipe")
+        .navigationDestination(item: $selectedRecipe) { session in
+            ScrollView {
+                RecipeExperienceView(
+                    recipe: session.recipe,
+                    platedImageURL: session.platedURL,
+                    isImaging: session.isImaging,
+                    tips: session.tips,
+                    videos: videos,
+                    onSave: {
+                        Task {
+                            try? await EdgeAPI.saveRecipeToBank(recipe: session.recipe, pathway: "photo")
+                            CachedRecipeStore.append(
+                                title: session.recipe.title,
+                                ingredients: session.recipe.ingredients ?? [],
+                                pathway: "photo"
+                            )
+                        }
+                    }
+                )
+                .padding(16)
             }
+            .background(MeshBackdrop(intensity: 0.4).ignoresSafeArea())
+            .navigationTitle(session.recipe.title)
+            .navigationBarTitleDisplayMode(.inline)
+        }
+        .onChange(of: item) { _, new in
+            Task { await loadPicker(new) }
         }
         .fullScreenCover(isPresented: $showCamera) {
-            CameraPicker { preview = $0; showCamera = false } onCancel: { showCamera = false }
+            CameraPicker { img in
+                showCamera = false
+                Task { await acceptPhoto(img) }
+            } onCancel: { showCamera = false }
         }
     }
 
-    private func runPipeline() async {
+    private func recipePreviewRow(_ session: CookedRecipeSession) -> some View {
+        HStack(spacing: 12) {
+            ZStack {
+                RoundedRectangle(cornerRadius: 12).fill(DL.surfaceElevated)
+                    .frame(width: 64, height: 64)
+                if let url = session.platedURL {
+                    AsyncImage(url: url) { phase in
+                        if case .success(let img) = phase {
+                            img.resizable().scaledToFill()
+                        }
+                    }
+                    .frame(width: 64, height: 64)
+                    .clipShape(RoundedRectangle(cornerRadius: 12))
+                } else if session.isImaging {
+                    ProgressView().tint(DL.accent)
+                } else {
+                    Image(systemName: "fork.knife").foregroundStyle(DL.accent)
+                }
+            }
+            VStack(alignment: .leading, spacing: 4) {
+                Text(session.recipe.title)
+                    .font(.headline)
+                    .foregroundStyle(DL.ink)
+                    .multilineTextAlignment(.leading)
+                Text("Tap for steps & plated photo")
+                    .font(.caption)
+                    .foregroundStyle(DL.muted)
+            }
+            Spacer()
+            Image(systemName: "chevron.right").foregroundStyle(DL.muted)
+        }
+        .padding(12)
+        .background(RoundedRectangle(cornerRadius: 16).fill(DL.surface))
+    }
+
+    private func loadPicker(_ item: PhotosPickerItem?) async {
+        guard let item,
+              let data = try? await item.loadTransferable(type: Data.self),
+              let img = UIImage(data: data) else { return }
+        await acceptPhoto(img)
+    }
+
+    private func acceptPhoto(_ img: UIImage) async {
+        preview = img
+        ingredients = []
+        sessions = []
+        videos = []
+        error = nil
+        await runAutoPipeline()
+    }
+
+    private func runAutoPipeline() async {
         guard let preview, let jpeg = preview.jpegData(compressionQuality: 0.72) else { return }
         loading = true
-        error = nil
-        recipes = []
         defer { loading = false }
         let dataURL = "data:image/jpeg;base64,\(jpeg.base64EncodedString())"
         do {
-            phase = "Reading ingredients…"
+            phase = "Reading ingredients from your photo…"
             ingredients = try await EdgeAPI.extractFoodItems(imageDataURL: dataURL)
             guard !ingredients.isEmpty else {
                 error = "No ingredients detected — try a clearer photo."
                 return
             }
-            phase = "Composing recipes…"
-            recipes = try await EdgeAPI.generateRecipes(ingredients: ingredients, packs: prefs.selected)
-            phase = "Finding videos…"
+            phase = "Composing recipes for your diet loop…"
+            let recipes = try await EdgeAPI.generateRecipes(ingredients: ingredients, packs: prefs.selected)
+            sessions = recipes.map { CookedRecipeSession(recipe: $0, isImaging: true) }
+
+            phase = "Finding matching videos…"
             videos = (try? await EdgeAPI.youtubeRecipes(query: ingredients.prefix(3).joined(separator: " "))) ?? []
-            phase = "Zero-waste tips…"
-            for recipe in recipes.prefix(3) {
-                let t = (try? await EdgeAPI.zeroWaste(
-                    recipeTitle: recipe.title,
-                    ingredients: recipe.ingredients ?? ingredients
-                )) ?? []
-                tips[recipe.title] = t
+
+            phase = "Chef-plating finished dishes…"
+            await withTaskGroup(of: (String, URL?, [String]).self) { group in
+                for session in sessions {
+                    group.addTask {
+                        let url = await EdgeAPI.platedImage(for: session.recipe, pathway: "photo-to-recipe")
+                        let tips = (try? await EdgeAPI.zeroWaste(
+                            recipeTitle: session.recipe.title,
+                            ingredients: session.recipe.ingredients ?? ingredients
+                        )) ?? []
+                        return (session.recipe.title, url, tips)
+                    }
+                }
+                for await (title, url, tips) in group {
+                    if let idx = sessions.firstIndex(where: { $0.recipe.title == title }) {
+                        sessions[idx].platedURL = url
+                        sessions[idx].tips = tips
+                        sessions[idx].isImaging = false
+                    }
+                }
             }
-            phase = "Done"
+            phase = "Ready"
         } catch {
             self.error = error.localizedDescription
         }
     }
 }
 
+struct CookedRecipeSession: Identifiable, Hashable {
+    var id: String { recipe.title }
+    var recipe: EdgeAPI.GeneratedRecipe
+    var platedURL: URL?
+    var tips: [String] = []
+    var isImaging: Bool = false
+}
+
+// MARK: - Voice-led Recipe (includes warm “Grandma” co-create)
+
 struct VoiceCookView: View {
     @EnvironmentObject private var prefs: PrefsStore
     @State private var prompt = ""
+    @State private var hints = ""
     @State private var loading = false
+    @State private var phase = ""
     @State private var error: String?
-    @State private var recipe: EdgeAPI.GeneratedRecipe?
-    @State private var tips: [String] = []
+    @State private var session: CookedRecipeSession?
     @State private var videos: [EdgeAPI.YoutubeVideo] = []
 
     var body: some View {
         cookScroll {
-            Text("Describe a dish. We’ll co-create it inside your diet loop (no meat, fish, or eggs).")
-                .font(DL.body).foregroundStyle(DL.muted)
+            guideCard(
+                "Speak or type the dish you want — warm co-create, diet-safe, with a plated chef photo and step-by-step cook carousel."
+            )
 
             TextField("e.g. creamy tomato khichdi with ginger…", text: $prompt, axis: .vertical)
-                .lineLimit(3...6)
+                .lineLimit(3...5)
+                .padding(14)
+                .background(RoundedRectangle(cornerRadius: 14).fill(DL.surfaceElevated))
+                .foregroundStyle(DL.ink)
+
+            TextField("Optional hints (spice level, time, leftovers…)", text: $hints, axis: .vertical)
+                .lineLimit(2...3)
                 .padding(14)
                 .background(RoundedRectangle(cornerRadius: 14).fill(DL.surfaceElevated))
                 .foregroundStyle(DL.ink)
@@ -169,86 +284,183 @@ struct VoiceCookView: View {
             Button {
                 Task { await create() }
             } label: {
-                if loading { ProgressView().tint(DL.bg) } else { Text("Co-create recipe") }
+                if loading {
+                    HStack { ProgressView().tint(DL.bg); Text(phase.isEmpty ? "Creating…" : phase) }
+                } else {
+                    Text("Create my recipe")
+                }
             }
-            .buttonStyle(PrimaryButtonStyle(enabled: !loading && !prompt.isEmpty))
+            .buttonStyle(PrimaryButtonStyle(enabled: !loading && !prompt.trimmingCharacters(in: .whitespaces).isEmpty))
+            .disabled(loading || prompt.trimmingCharacters(in: .whitespaces).isEmpty)
 
-            if let error { Text(error).foregroundStyle(DL.danger).font(.footnote) }
+            if loading {
+                AIPhaseBanner(phase: phase)
+            }
 
-            if let recipe {
-                RecipeDetailCard(
-                    recipe: recipe,
-                    tips: tips,
+            if let error {
+                Text(error).foregroundStyle(DL.danger).font(.footnote)
+            }
+
+            if let session {
+                RecipeExperienceView(
+                    recipe: session.recipe,
+                    platedImageURL: session.platedURL,
+                    isImaging: session.isImaging,
+                    tips: session.tips,
                     videos: videos,
-                    onSave: { Task { try? await EdgeAPI.saveRecipeToBank(recipe: recipe, pathway: "voice") } },
+                    onSave: {
+                        Task {
+                            try? await EdgeAPI.saveRecipeToBank(recipe: session.recipe, pathway: "voice")
+                            CachedRecipeStore.append(
+                                title: session.recipe.title,
+                                ingredients: session.recipe.ingredients ?? [],
+                                pathway: "voice"
+                            )
+                        }
+                    },
                     onModify: { instruction in
                         Task { await modify(instruction) }
                     }
                 )
             }
         }
-        .navigationTitle("Voice / text")
+        .navigationTitle("Voice-led Recipe")
     }
 
     private func create() async {
         loading = true
         error = nil
+        session = nil
         defer { loading = false }
         do {
+            phase = "Co-creating your dish…"
             let brief = RestrictionsFromPrefs.dietBrief(for: prefs.selected)
-            recipe = try await EdgeAPI.coCreateRecipe(prompt: "\(prompt)\n\n\(brief)", packs: prefs.selected)
-            if let recipe {
-                tips = (try? await EdgeAPI.zeroWaste(recipeTitle: recipe.title, ingredients: recipe.ingredients ?? [])) ?? []
-                videos = (try? await EdgeAPI.youtubeRecipes(query: recipe.title)) ?? []
-            }
+            let warm = """
+            Write in a warm, encouraging kitchen guide voice (like a caring grandma).
+            Dish: \(prompt)
+            Hints: \(hints.isEmpty ? "none" : hints)
+            \(brief)
+            """
+            let recipe = try await EdgeAPI.coCreateRecipe(prompt: warm, packs: prefs.selected)
+            session = CookedRecipeSession(recipe: recipe, isImaging: true)
+
+            phase = "Finding videos…"
+            videos = (try? await EdgeAPI.youtubeRecipes(query: recipe.title)) ?? []
+
+            phase = "Chef-plating…"
+            async let tipsTask = EdgeAPI.zeroWaste(
+                recipeTitle: recipe.title,
+                ingredients: recipe.ingredients ?? []
+            )
+            let url = await EdgeAPI.platedImage(for: recipe, pathway: "voice-to-recipe")
+            let tips = (try? await tipsTask) ?? []
+            session = CookedRecipeSession(recipe: recipe, platedURL: url, tips: tips, isImaging: false)
+            phase = "Ready"
         } catch {
             self.error = error.localizedDescription
         }
     }
 
     private func modify(_ instruction: String) async {
-        guard let recipe else { return }
+        guard let current = session else { return }
         loading = true
+        phase = "Tweaking the recipe…"
         defer { loading = false }
         do {
-            self.recipe = try await EdgeAPI.modifyRecipe(recipe: recipe, instruction: instruction, packs: prefs.selected)
+            let updated = try await EdgeAPI.modifyRecipe(
+                recipe: current.recipe,
+                instruction: instruction,
+                packs: prefs.selected
+            )
+            session = CookedRecipeSession(recipe: updated, isImaging: true)
+            let url = await EdgeAPI.platedImage(for: updated, pathway: "voice-to-recipe")
+            session = CookedRecipeSession(
+                recipe: updated,
+                platedURL: url,
+                tips: current.tips,
+                isImaging: false
+            )
         } catch {
             self.error = error.localizedDescription
         }
     }
 }
 
+// MARK: - FridgeBank
+
 struct FridgeCookView: View {
     @EnvironmentObject private var prefs: PrefsStore
     @State private var listText = ""
     @State private var loading = false
+    @State private var phase = ""
     @State private var error: String?
-    @State private var recipes: [EdgeAPI.GeneratedRecipe] = []
+    @State private var sessions: [CookedRecipeSession] = []
+    @State private var selected: CookedRecipeSession?
 
     var body: some View {
         cookScroll {
-            Text("List what’s in the fridge (comma-separated). We’ll generate diet-safe recipes.")
-                .font(DL.body).foregroundStyle(DL.muted)
+            guideCard(
+                "FridgeBank — list what’s in the fridge. I’ll cook diet-safe recipes and plate them."
+            )
             TextField("spinach, paneer, tomatoes, rice…", text: $listText, axis: .vertical)
                 .lineLimit(3...5)
                 .padding(14)
                 .background(RoundedRectangle(cornerRadius: 14).fill(DL.surfaceElevated))
                 .foregroundStyle(DL.ink)
+
             Button {
                 Task { await run() }
             } label: {
-                if loading { ProgressView().tint(DL.bg) } else { Text("Cook from list") }
+                if loading {
+                    HStack { ProgressView().tint(DL.bg); Text(phase) }
+                } else {
+                    Text("Cook from FridgeBank")
+                }
             }
             .buttonStyle(PrimaryButtonStyle(enabled: !loading))
+
+            if loading { AIPhaseBanner(phase: phase) }
             if let error { Text(error).foregroundStyle(DL.danger).font(.footnote) }
-            ForEach(recipes) { recipe in
-                RecipeDetailCard(
-                    recipe: recipe,
-                    onSave: { Task { try? await EdgeAPI.saveRecipeToBank(recipe: recipe, pathway: "fridge") } }
-                )
+
+            ForEach(sessions) { session in
+                Button { selected = session } label: {
+                    HStack {
+                        VStack(alignment: .leading) {
+                            Text(session.recipe.title).font(.headline).foregroundStyle(DL.ink)
+                            Text("Open steps & plate").font(.caption).foregroundStyle(DL.muted)
+                        }
+                        Spacer()
+                        Image(systemName: "chevron.right").foregroundStyle(DL.muted)
+                    }
+                    .padding(12)
+                    .background(RoundedRectangle(cornerRadius: 14).fill(DL.surface))
+                }
+                .buttonStyle(.plain)
             }
         }
-        .navigationTitle("Fridge cook")
+        .navigationTitle("FridgeBank")
+        .navigationDestination(item: $selected) { session in
+            ScrollView {
+                RecipeExperienceView(
+                    recipe: session.recipe,
+                    platedImageURL: session.platedURL,
+                    isImaging: session.isImaging,
+                    tips: session.tips,
+                    onSave: {
+                        Task {
+                            try? await EdgeAPI.saveRecipeToBank(recipe: session.recipe, pathway: "fridge")
+                            CachedRecipeStore.append(
+                                title: session.recipe.title,
+                                ingredients: session.recipe.ingredients ?? [],
+                                pathway: "fridge"
+                            )
+                        }
+                    }
+                )
+                .padding(16)
+            }
+            .background(MeshBackdrop(intensity: 0.4).ignoresSafeArea())
+        }
     }
 
     private func run() async {
@@ -257,70 +469,43 @@ struct FridgeCookView: View {
         loading = true
         defer { loading = false }
         do {
-            recipes = try await EdgeAPI.generateRecipes(ingredients: ingredients, packs: prefs.selected)
-        } catch {
-            self.error = error.localizedDescription
-        }
-    }
-}
-
-struct GrandmaCookView: View {
-    @EnvironmentObject private var prefs: PrefsStore
-    @State private var prompt = ""
-    @State private var loading = false
-    @State private var error: String?
-    @State private var recipe: EdgeAPI.GeneratedRecipe?
-    @State private var imageURL: URL?
-
-    var body: some View {
-        cookScroll {
-            NeuralOrb(size: 72)
-            Text("Tell Grandma what you’re craving. Warm tone, diet-safe, plated image when available.")
-                .font(DL.body).foregroundStyle(DL.muted)
-                .multilineTextAlignment(.center)
-            TextField("Sunday dal with soft roti…", text: $prompt, axis: .vertical)
-                .lineLimit(2...4)
-                .padding(14)
-                .background(RoundedRectangle(cornerRadius: 14).fill(DL.surfaceElevated))
-                .foregroundStyle(DL.ink)
-            Button {
-                Task { await run() }
-            } label: {
-                if loading { ProgressView().tint(DL.bg) } else { Text("Ask Grandma") }
-            }
-            .buttonStyle(PrimaryButtonStyle(enabled: !loading))
-            if let error { Text(error).foregroundStyle(DL.danger).font(.footnote) }
-            if let imageURL {
-                AsyncImage(url: imageURL) { phase in
-                    if case .success(let img) = phase {
-                        img.resizable().scaledToFit().clipShape(RoundedRectangle(cornerRadius: 18))
+            phase = "Composing from FridgeBank…"
+            let recipes = try await EdgeAPI.generateRecipes(ingredients: ingredients, packs: prefs.selected)
+            sessions = recipes.map { CookedRecipeSession(recipe: $0, isImaging: true) }
+            phase = "Chef-plating…"
+            await withTaskGroup(of: (String, URL?, [String]).self) { group in
+                for s in sessions {
+                    group.addTask {
+                        let url = await EdgeAPI.platedImage(for: s.recipe, pathway: "photo-to-recipe")
+                        let tips = (try? await EdgeAPI.zeroWaste(
+                            recipeTitle: s.recipe.title,
+                            ingredients: s.recipe.ingredients ?? ingredients
+                        )) ?? []
+                        return (s.recipe.title, url, tips)
+                    }
+                }
+                for await (title, url, tips) in group {
+                    if let idx = sessions.firstIndex(where: { $0.recipe.title == title }) {
+                        sessions[idx].platedURL = url
+                        sessions[idx].tips = tips
+                        sessions[idx].isImaging = false
                     }
                 }
             }
-            if let recipe {
-                RecipeDetailCard(
-                    recipe: recipe,
-                    onSave: { Task { try? await EdgeAPI.saveRecipeToBank(recipe: recipe, pathway: "grandma") } }
-                )
-            }
-        }
-        .navigationTitle("Grandma")
-    }
-
-    private func run() async {
-        loading = true
-        defer { loading = false }
-        do {
-            let warm = "Write in a warm grandmother voice. \(prompt)\n\(RestrictionsFromPrefs.dietBrief(for: prefs.selected))"
-            recipe = try await EdgeAPI.coCreateRecipe(prompt: warm, packs: prefs.selected)
-            if let recipe {
-                imageURL = try? await EdgeAPI.recipeImagery(title: recipe.title, description: recipe.description)
-            }
         } catch {
             self.error = error.localizedDescription
         }
     }
 }
+
+/// Kept as alias — routes to VoiceCookView experience.
+struct GrandmaCookView: View {
+    var body: some View {
+        VoiceCookView()
+    }
+}
+
+// MARK: - Shared helpers
 
 @ViewBuilder
 func cookScroll<Content: View>(@ViewBuilder _ content: () -> Content) -> some View {
@@ -333,4 +518,18 @@ func cookScroll<Content: View>(@ViewBuilder _ content: () -> Content) -> some Vi
             .padding(20)
         }
     }
+}
+
+private func guideCard(_ text: String) -> some View {
+    HStack(alignment: .top, spacing: 12) {
+        NeuralOrb(size: 40)
+        Text(text)
+            .font(.system(.subheadline, design: .rounded))
+            .foregroundStyle(DL.ink)
+    }
+    .padding(14)
+    .background(
+        RoundedRectangle(cornerRadius: 16, style: .continuous)
+            .fill(DL.surface)
+    )
 }

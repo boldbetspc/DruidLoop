@@ -45,7 +45,7 @@ struct RouteDestination: View {
         case .cookPhoto: PhotoCookView()
         case .cookVoice: VoiceCookView()
         case .cookFridge: FridgeCookView()
-        case .cookGrandma: GrandmaCookView()
+        case .cookGrandma: VoiceCookView()
         case .recipeBank: RecipeBankView()
         case .freshness: FreshnessView()
         case .learn: LearnDietsView()

@@ -35,7 +35,7 @@ struct OnboardingView: View {
     private var welcome: some View {
         VStack(spacing: 24) {
             Spacer()
-            NeuralOrb(size: 110)
+            DruidEmblem(size: 128)
             Text("DruidLoop")
                 .font(.system(size: 36, weight: .bold, design: .rounded))
                 .foregroundStyle(DL.ink)

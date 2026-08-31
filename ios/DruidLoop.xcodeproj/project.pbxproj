@@ -1,70 +1,73 @@
 // !$*UTF8*$!
 {
 	archiveVersion = 1;
-	classes = {};
+	classes = {
+	};
 	objectVersion = 56;
 	objects = {
 
 /* Begin PBXBuildFile section */
 		01AD6965D5404EA194B55E13 /* AppShellView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A1B9DF9A48945D88FEEA6EE /* AppShellView.swift */; };
-		75C41CEB89A94FE3B6D1A253 /* Config/AppConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6244316DAB549558DED5EF3 /* Config/AppConfig.swift */; };
-		EC54E145F8F5475CA9B1F828 /* Design/Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = F90F3FB0FC1249A39D56E58C /* Design/Theme.swift */; };
-		9362BADC97244CBA980B2E3B /* DruidLoopApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A9683732BA74966BDE49694 /* DruidLoopApp.swift */; };
-		C93E09E627024D9AA2812D83 /* Features/Bank/RecipeBankView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20B82E598DF04771B521BAB3 /* Features/Bank/RecipeBankView.swift */; };
-		5027E2A99C8846C483A096DD /* Features/Check/BarcodeCheckView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 58F60F376614410D8BDC449A /* Features/Check/BarcodeCheckView.swift */; };
-		DB1A4E8D32544BA2B66A6999 /* Features/Check/CheckHubView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76CE0BE310294688B9047EDE /* Features/Check/CheckHubView.swift */; };
-		E9B22559B5374D0A8AC1E695 /* Features/Check/MenuCheckView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 77E9B2C741934213BE2B3FFE /* Features/Check/MenuCheckView.swift */; };
-		DE19FC6B119A4344AFC09CA1 /* Features/Check/MultiDietResultCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 02B3AE7163D44550BC36F205 /* Features/Check/MultiDietResultCard.swift */; };
-		8BD0D1C6C9374510BF076B2E /* Features/Cook/CookFlows.swift in Sources */ = {isa = PBXBuildFile; fileRef = B567CC85DC7E4957A306BE7F /* Features/Cook/CookFlows.swift */; };
-		630A2449408943ECA0CEE8E4 /* Features/Guide/GuideHomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF2BFBFB63DD44AC9C88EDFC /* Features/Guide/GuideHomeView.swift */; };
-		EC37770AC5764B04A352B71E /* Features/Onboarding/OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A7159C8F972476189D41E65 /* Features/Onboarding/OnboardingView.swift */; };
-		2D61E69EC7B64603A7A8E5F7 /* Features/Profile/MoreViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEBE316FB4E34653AB2E1C15 /* Features/Profile/MoreViews.swift */; };
-		3418D5C3FF3D4ACDA05E2C27 /* Features/Profile/ProfileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 220E0B057D914CDDA7E08A9C /* Features/Profile/ProfileView.swift */; };
-		6BACDFB9700D49C48E1C7841 /* Features/Shared/CameraPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 02ABC7BD687F492CA0A53865 /* Features/Shared/CameraPicker.swift */; };
-		F82138499DD34A2D9C963A4D /* Features/Shared/RecipeDetailCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A5F381C58B74EBE8442B395 /* Features/Shared/RecipeDetailCard.swift */; };
-		A85991173C0C4659B9AB19F5 /* Models/DietPack.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0FFD03AC1BB041A68EE26E93 /* Models/DietPack.swift */; };
-		2118A6C2F5DE4AE88E0FCE2D /* Services/AppRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D8357B6144044768F688494 /* Services/AppRouter.swift */; };
-		DF173A7E77874394991324D6 /* Services/BarcodeScannerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C1C1C62ED224955B85B5FCF /* Services/BarcodeScannerView.swift */; };
-		28DEEBBA3E7D43C8855FB281 /* Services/DietComplianceClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8F8F3E354954486903963B7 /* Services/DietComplianceClient.swift */; };
-		11B3CECB0EC94A7FB217DB25 /* Services/EdgeAPI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F16B143F7B44380926C1C8E /* Services/EdgeAPI.swift */; };
-		C81301D1AF294DB88493F27D /* Services/LocalDietEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B4750386E404222B9B1A64E /* Services/LocalDietEngine.swift */; };
-		E03BA43C7F714ADFB82A18E1 /* Services/OpenFoodFactsClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = E13AC13A8DA745BA90309424 /* Services/OpenFoodFactsClient.swift */; };
-		3EB598C74A7B46FBA492D157 /* Services/PrefsStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28715B27231C436E997F7D59 /* Services/PrefsStore.swift */; };
-		340559C7B5CA4A0FA2F72BFA /* Services/RestrictionsFromPrefs.swift in Sources */ = {isa = PBXBuildFile; fileRef = 86CBDE1E5333465F9AEC6F93 /* Services/RestrictionsFromPrefs.swift */; };
-		BDE34B3E35EE41CCB86D86C9 /* Services/SupabaseClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 490D25AD22E94CF3B814F79C /* Services/SupabaseClient.swift */; };
+		11B3CECB0EC94A7FB217DB25 /* EdgeAPI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F16B143F7B44380926C1C8E /* EdgeAPI.swift */; };
+		2118A6C2F5DE4AE88E0FCE2D /* AppRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D8357B6144044768F688494 /* AppRouter.swift */; };
+		28DEEBBA3E7D43C8855FB281 /* DietComplianceClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8F8F3E354954486903963B7 /* DietComplianceClient.swift */; };
+		2D61E69EC7B64603A7A8E5F7 /* MoreViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEBE316FB4E34653AB2E1C15 /* MoreViews.swift */; };
+		340559C7B5CA4A0FA2F72BFA /* RestrictionsFromPrefs.swift in Sources */ = {isa = PBXBuildFile; fileRef = 86CBDE1E5333465F9AEC6F93 /* RestrictionsFromPrefs.swift */; };
+		3418D5C3FF3D4ACDA05E2C27 /* ProfileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 220E0B057D914CDDA7E08A9C /* ProfileView.swift */; };
+		3EB598C74A7B46FBA492D157 /* PrefsStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28715B27231C436E997F7D59 /* PrefsStore.swift */; };
+		5027E2A99C8846C483A096DD /* BarcodeCheckView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 58F60F376614410D8BDC449A /* BarcodeCheckView.swift */; };
+		630A2449408943ECA0CEE8E4 /* GuideHomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF2BFBFB63DD44AC9C88EDFC /* GuideHomeView.swift */; };
+		6BACDFB9700D49C48E1C7841 /* CameraPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 02ABC7BD687F492CA0A53865 /* CameraPicker.swift */; };
 		6C05220A4E294CFB8B6BEA99 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = CDC16AD6B9E54F4AA0C8F897 /* Assets.xcassets */; };
+		75C41CEB89A94FE3B6D1A253 /* AppConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = E6244316DAB549558DED5EF3 /* AppConfig.swift */; };
+		8BD0D1C6C9374510BF076B2E /* CookFlows.swift in Sources */ = {isa = PBXBuildFile; fileRef = B567CC85DC7E4957A306BE7F /* CookFlows.swift */; };
+		9362BADC97244CBA980B2E3B /* DruidLoopApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A9683732BA74966BDE49694 /* DruidLoopApp.swift */; };
+		A85991173C0C4659B9AB19F5 /* DietPack.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0FFD03AC1BB041A68EE26E93 /* DietPack.swift */; };
+		BDE34B3E35EE41CCB86D86C9 /* SupabaseClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 490D25AD22E94CF3B814F79C /* SupabaseClient.swift */; };
+		C81301D1AF294DB88493F27D /* LocalDietEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B4750386E404222B9B1A64E /* LocalDietEngine.swift */; };
+		C93E09E627024D9AA2812D83 /* RecipeBankView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20B82E598DF04771B521BAB3 /* RecipeBankView.swift */; };
+		DB1A4E8D32544BA2B66A6999 /* CheckHubView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76CE0BE310294688B9047EDE /* CheckHubView.swift */; };
+		DE19FC6B119A4344AFC09CA1 /* MultiDietResultCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 02B3AE7163D44550BC36F205 /* MultiDietResultCard.swift */; };
+		DF173A7E77874394991324D6 /* BarcodeScannerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C1C1C62ED224955B85B5FCF /* BarcodeScannerView.swift */; };
+		E03BA43C7F714ADFB82A18E1 /* OpenFoodFactsClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = E13AC13A8DA745BA90309424 /* OpenFoodFactsClient.swift */; };
+		E9B22559B5374D0A8AC1E695 /* MenuCheckView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 77E9B2C741934213BE2B3FFE /* MenuCheckView.swift */; };
+		EC37770AC5764B04A352B71E /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A7159C8F972476189D41E65 /* OnboardingView.swift */; };
+		EC54E145F8F5475CA9B1F828 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = F90F3FB0FC1249A39D56E58C /* Theme.swift */; };
+		F82138499DD34A2D9C963A4D /* RecipeDetailCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A5F381C58B74EBE8442B395 /* RecipeDetailCard.swift */; };
+		A1B2C3D4E5F6478901234567 /* RecipeExperienceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2C3D4E5F647890123456789 /* RecipeExperienceView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		02ABC7BD687F492CA0A53865 /* CameraPicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraPicker.swift; sourceTree = "<group>"; };
+		02B3AE7163D44550BC36F205 /* MultiDietResultCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MultiDietResultCard.swift; sourceTree = "<group>"; };
+		0D8357B6144044768F688494 /* AppRouter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppRouter.swift; sourceTree = "<group>"; };
+		0FFD03AC1BB041A68EE26E93 /* DietPack.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DietPack.swift; sourceTree = "<group>"; };
+		1A5F381C58B74EBE8442B395 /* RecipeDetailCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecipeDetailCard.swift; sourceTree = "<group>"; };
+		B2C3D4E5F647890123456789 /* RecipeExperienceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecipeExperienceView.swift; sourceTree = "<group>"; };
+		1C1C1C62ED224955B85B5FCF /* BarcodeScannerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BarcodeScannerView.swift; sourceTree = "<group>"; };
+		20B82E598DF04771B521BAB3 /* RecipeBankView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecipeBankView.swift; sourceTree = "<group>"; };
+		220E0B057D914CDDA7E08A9C /* ProfileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileView.swift; sourceTree = "<group>"; };
+		28715B27231C436E997F7D59 /* PrefsStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrefsStore.swift; sourceTree = "<group>"; };
+		490D25AD22E94CF3B814F79C /* SupabaseClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SupabaseClient.swift; sourceTree = "<group>"; };
+		4B4750386E404222B9B1A64E /* LocalDietEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalDietEngine.swift; sourceTree = "<group>"; };
+		58F60F376614410D8BDC449A /* BarcodeCheckView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BarcodeCheckView.swift; sourceTree = "<group>"; };
+		76CE0BE310294688B9047EDE /* CheckHubView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CheckHubView.swift; sourceTree = "<group>"; };
+		77E9B2C741934213BE2B3FFE /* MenuCheckView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuCheckView.swift; sourceTree = "<group>"; };
+		7A1B9DF9A48945D88FEEA6EE /* AppShellView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppShellView.swift; sourceTree = "<group>"; };
+		7A7159C8F972476189D41E65 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
+		86CBDE1E5333465F9AEC6F93 /* RestrictionsFromPrefs.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RestrictionsFromPrefs.swift; sourceTree = "<group>"; };
+		8F16B143F7B44380926C1C8E /* EdgeAPI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EdgeAPI.swift; sourceTree = "<group>"; };
+		9A9683732BA74966BDE49694 /* DruidLoopApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DruidLoopApp.swift; sourceTree = "<group>"; };
 		A54630F5DA274923B8C3FFD4 /* DruidLoop.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = DruidLoop.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		7A1B9DF9A48945D88FEEA6EE /* AppShellView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AppShellView.swift"; sourceTree = "<group>"; };
-		E6244316DAB549558DED5EF3 /* AppConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AppConfig.swift"; sourceTree = "<group>"; };
-		F90F3FB0FC1249A39D56E58C /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Theme.swift"; sourceTree = "<group>"; };
-		9A9683732BA74966BDE49694 /* DruidLoopApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DruidLoopApp.swift"; sourceTree = "<group>"; };
-		20B82E598DF04771B521BAB3 /* RecipeBankView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "RecipeBankView.swift"; sourceTree = "<group>"; };
-		58F60F376614410D8BDC449A /* BarcodeCheckView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "BarcodeCheckView.swift"; sourceTree = "<group>"; };
-		76CE0BE310294688B9047EDE /* CheckHubView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CheckHubView.swift"; sourceTree = "<group>"; };
-		77E9B2C741934213BE2B3FFE /* MenuCheckView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MenuCheckView.swift"; sourceTree = "<group>"; };
-		02B3AE7163D44550BC36F205 /* MultiDietResultCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MultiDietResultCard.swift"; sourceTree = "<group>"; };
-		B567CC85DC7E4957A306BE7F /* CookFlows.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CookFlows.swift"; sourceTree = "<group>"; };
-		BF2BFBFB63DD44AC9C88EDFC /* GuideHomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "GuideHomeView.swift"; sourceTree = "<group>"; };
-		7A7159C8F972476189D41E65 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "OnboardingView.swift"; sourceTree = "<group>"; };
-		DEBE316FB4E34653AB2E1C15 /* MoreViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MoreViews.swift"; sourceTree = "<group>"; };
-		220E0B057D914CDDA7E08A9C /* ProfileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ProfileView.swift"; sourceTree = "<group>"; };
-		02ABC7BD687F492CA0A53865 /* CameraPicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "CameraPicker.swift"; sourceTree = "<group>"; };
-		1A5F381C58B74EBE8442B395 /* RecipeDetailCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "RecipeDetailCard.swift"; sourceTree = "<group>"; };
-		0FFD03AC1BB041A68EE26E93 /* DietPack.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DietPack.swift"; sourceTree = "<group>"; };
-		0D8357B6144044768F688494 /* AppRouter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AppRouter.swift"; sourceTree = "<group>"; };
-		1C1C1C62ED224955B85B5FCF /* BarcodeScannerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "BarcodeScannerView.swift"; sourceTree = "<group>"; };
-		F8F8F3E354954486903963B7 /* DietComplianceClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DietComplianceClient.swift"; sourceTree = "<group>"; };
-		8F16B143F7B44380926C1C8E /* EdgeAPI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "EdgeAPI.swift"; sourceTree = "<group>"; };
-		4B4750386E404222B9B1A64E /* LocalDietEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "LocalDietEngine.swift"; sourceTree = "<group>"; };
-		E13AC13A8DA745BA90309424 /* OpenFoodFactsClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "OpenFoodFactsClient.swift"; sourceTree = "<group>"; };
-		28715B27231C436E997F7D59 /* PrefsStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "PrefsStore.swift"; sourceTree = "<group>"; };
-		86CBDE1E5333465F9AEC6F93 /* RestrictionsFromPrefs.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "RestrictionsFromPrefs.swift"; sourceTree = "<group>"; };
-		490D25AD22E94CF3B814F79C /* SupabaseClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SupabaseClient.swift"; sourceTree = "<group>"; };
-		CF1E56C47B214F2395BD00A1 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		B567CC85DC7E4957A306BE7F /* CookFlows.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CookFlows.swift; sourceTree = "<group>"; };
+		BF2BFBFB63DD44AC9C88EDFC /* GuideHomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GuideHomeView.swift; sourceTree = "<group>"; };
 		CDC16AD6B9E54F4AA0C8F897 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		CF1E56C47B214F2395BD00A1 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		DEBE316FB4E34653AB2E1C15 /* MoreViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoreViews.swift; sourceTree = "<group>"; };
+		E13AC13A8DA745BA90309424 /* OpenFoodFactsClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpenFoodFactsClient.swift; sourceTree = "<group>"; };
+		E6244316DAB549558DED5EF3 /* AppConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppConfig.swift; sourceTree = "<group>"; };
+		F8F8F3E354954486903963B7 /* DietComplianceClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DietComplianceClient.swift; sourceTree = "<group>"; };
+		F90F3FB0FC1249A39D56E58C /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -77,12 +80,23 @@
 		};
 /* End PBXFrameworksBuildPhase section */
 
-		5543ECF7A3524D8A9744CE42 /* Config */ = {
+/* Begin PBXGroup section */
+		0448BE92FD354388B0631FF9 /* Shared */ = {
 			isa = PBXGroup;
 			children = (
-				E6244316DAB549558DED5EF3 /* AppConfig.swift */,
+				02ABC7BD687F492CA0A53865 /* CameraPicker.swift */,
+				1A5F381C58B74EBE8442B395 /* RecipeDetailCard.swift */,
+				B2C3D4E5F647890123456789 /* RecipeExperienceView.swift */,
 			);
-			path = Config;
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		1CD74072D5E340DD974BFC6C /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				0FFD03AC1BB041A68EE26E93 /* DietPack.swift */,
+			);
+			path = Models;
 			sourceTree = "<group>";
 		};
 		22106570FDFC4DE39B4D87FC /* Design */ = {
@@ -93,12 +107,75 @@
 			path = Design;
 			sourceTree = "<group>";
 		};
+		2952F10CE3514B6B9DF63C6F /* Guide */ = {
+			isa = PBXGroup;
+			children = (
+				BF2BFBFB63DD44AC9C88EDFC /* GuideHomeView.swift */,
+			);
+			path = Guide;
+			sourceTree = "<group>";
+		};
+		4CFE290B5D8A44EEAD693CBA = {
+			isa = PBXGroup;
+			children = (
+				E87601BC1C074D208F1016B1 /* DruidLoop */,
+				E134980E3B92483FB880119A /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		5543ECF7A3524D8A9744CE42 /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				E6244316DAB549558DED5EF3 /* AppConfig.swift */,
+			);
+			path = Config;
+			sourceTree = "<group>";
+		};
+		56BC9EA70C9A47F88105F971 /* Profile */ = {
+			isa = PBXGroup;
+			children = (
+				DEBE316FB4E34653AB2E1C15 /* MoreViews.swift */,
+				220E0B057D914CDDA7E08A9C /* ProfileView.swift */,
+			);
+			path = Profile;
+			sourceTree = "<group>";
+		};
+		90A0E29535D046EBA0BBE2B7 /* Features */ = {
+			isa = PBXGroup;
+			children = (
+				A46E87F9F9BD4A28AD919C83 /* Bank */,
+				AA92C49183974500AD118CA6 /* Check */,
+				BA65D21CD16B476287F514B3 /* Cook */,
+				2952F10CE3514B6B9DF63C6F /* Guide */,
+				C56EE412D0B74BD786C4D8E8 /* Onboarding */,
+				56BC9EA70C9A47F88105F971 /* Profile */,
+				0448BE92FD354388B0631FF9 /* Shared */,
+			);
+			path = Features;
+			sourceTree = "<group>";
+		};
 		A46E87F9F9BD4A28AD919C83 /* Bank */ = {
 			isa = PBXGroup;
 			children = (
 				20B82E598DF04771B521BAB3 /* RecipeBankView.swift */,
 			);
 			path = Bank;
+			sourceTree = "<group>";
+		};
+		A6596109B4F443D1A6A816D7 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				0D8357B6144044768F688494 /* AppRouter.swift */,
+				1C1C1C62ED224955B85B5FCF /* BarcodeScannerView.swift */,
+				F8F8F3E354954486903963B7 /* DietComplianceClient.swift */,
+				8F16B143F7B44380926C1C8E /* EdgeAPI.swift */,
+				4B4750386E404222B9B1A64E /* LocalDietEngine.swift */,
+				E13AC13A8DA745BA90309424 /* OpenFoodFactsClient.swift */,
+				28715B27231C436E997F7D59 /* PrefsStore.swift */,
+				86CBDE1E5333465F9AEC6F93 /* RestrictionsFromPrefs.swift */,
+				490D25AD22E94CF3B814F79C /* SupabaseClient.swift */,
+			);
+			path = Services;
 			sourceTree = "<group>";
 		};
 		AA92C49183974500AD118CA6 /* Check */ = {
@@ -120,14 +197,6 @@
 			path = Cook;
 			sourceTree = "<group>";
 		};
-		2952F10CE3514B6B9DF63C6F /* Guide */ = {
-			isa = PBXGroup;
-			children = (
-				BF2BFBFB63DD44AC9C88EDFC /* GuideHomeView.swift */,
-			);
-			path = Guide;
-			sourceTree = "<group>";
-		};
 		C56EE412D0B74BD786C4D8E8 /* Onboarding */ = {
 			isa = PBXGroup;
 			children = (
@@ -136,60 +205,12 @@
 			path = Onboarding;
 			sourceTree = "<group>";
 		};
-		56BC9EA70C9A47F88105F971 /* Profile */ = {
+		E134980E3B92483FB880119A /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				DEBE316FB4E34653AB2E1C15 /* MoreViews.swift */,
-				220E0B057D914CDDA7E08A9C /* ProfileView.swift */,
+				A54630F5DA274923B8C3FFD4 /* DruidLoop.app */,
 			);
-			path = Profile;
-			sourceTree = "<group>";
-		};
-		0448BE92FD354388B0631FF9 /* Shared */ = {
-			isa = PBXGroup;
-			children = (
-				02ABC7BD687F492CA0A53865 /* CameraPicker.swift */,
-				1A5F381C58B74EBE8442B395 /* RecipeDetailCard.swift */,
-			);
-			path = Shared;
-			sourceTree = "<group>";
-		};
-		90A0E29535D046EBA0BBE2B7 /* Features */ = {
-			isa = PBXGroup;
-			children = (
-				A46E87F9F9BD4A28AD919C83 /* Bank */,
-				AA92C49183974500AD118CA6 /* Check */,
-				BA65D21CD16B476287F514B3 /* Cook */,
-				2952F10CE3514B6B9DF63C6F /* Guide */,
-				C56EE412D0B74BD786C4D8E8 /* Onboarding */,
-				56BC9EA70C9A47F88105F971 /* Profile */,
-				0448BE92FD354388B0631FF9 /* Shared */,
-			);
-			path = Features;
-			sourceTree = "<group>";
-		};
-		1CD74072D5E340DD974BFC6C /* Models */ = {
-			isa = PBXGroup;
-			children = (
-				0FFD03AC1BB041A68EE26E93 /* DietPack.swift */,
-			);
-			path = Models;
-			sourceTree = "<group>";
-		};
-		A6596109B4F443D1A6A816D7 /* Services */ = {
-			isa = PBXGroup;
-			children = (
-				0D8357B6144044768F688494 /* AppRouter.swift */,
-				1C1C1C62ED224955B85B5FCF /* BarcodeScannerView.swift */,
-				F8F8F3E354954486903963B7 /* DietComplianceClient.swift */,
-				8F16B143F7B44380926C1C8E /* EdgeAPI.swift */,
-				4B4750386E404222B9B1A64E /* LocalDietEngine.swift */,
-				E13AC13A8DA745BA90309424 /* OpenFoodFactsClient.swift */,
-				28715B27231C436E997F7D59 /* PrefsStore.swift */,
-				86CBDE1E5333465F9AEC6F93 /* RestrictionsFromPrefs.swift */,
-				490D25AD22E94CF3B814F79C /* SupabaseClient.swift */,
-			);
-			path = Services;
+			name = Products;
 			sourceTree = "<group>";
 		};
 		E87601BC1C074D208F1016B1 /* DruidLoop */ = {
@@ -208,22 +229,8 @@
 			path = DruidLoop;
 			sourceTree = "<group>";
 		};
-		E134980E3B92483FB880119A /* Products */ = {
-			isa = PBXGroup;
-			children = (
-				A54630F5DA274923B8C3FFD4 /* DruidLoop.app */,
-			);
-			name = Products;
-			sourceTree = "<group>";
-		};
-		4CFE290B5D8A44EEAD693CBA = {
-			isa = PBXGroup;
-			children = (
-				E87601BC1C074D208F1016B1 /* DruidLoop */,
-				E134980E3B92483FB880119A /* Products */,
-			);
-			sourceTree = "<group>";
-		};
+/* End PBXGroup section */
+
 /* Begin PBXNativeTarget section */
 		6FF22F6CBA1743B7AD425710 /* DruidLoop */ = {
 			isa = PBXNativeTarget;
@@ -243,6 +250,7 @@
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
+
 /* Begin PBXProject section */
 		749A4AF28FBA4B8C911AF50B /* Project object */ = {
 			isa = PBXProject;
@@ -268,6 +276,7 @@
 			);
 		};
 /* End PBXProject section */
+
 /* Begin PBXResourcesBuildPhase section */
 		81A55885076F42A0A014BFEA /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
@@ -278,41 +287,44 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
+
 /* Begin PBXSourcesBuildPhase section */
 		613C4DD9D48D4DB693DA7B6B /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 				01AD6965D5404EA194B55E13 /* AppShellView.swift in Sources */,
-				75C41CEB89A94FE3B6D1A253 /* Config/AppConfig.swift in Sources */,
-				EC54E145F8F5475CA9B1F828 /* Design/Theme.swift in Sources */,
+				75C41CEB89A94FE3B6D1A253 /* AppConfig.swift in Sources */,
+				EC54E145F8F5475CA9B1F828 /* Theme.swift in Sources */,
 				9362BADC97244CBA980B2E3B /* DruidLoopApp.swift in Sources */,
-				C93E09E627024D9AA2812D83 /* Features/Bank/RecipeBankView.swift in Sources */,
-				5027E2A99C8846C483A096DD /* Features/Check/BarcodeCheckView.swift in Sources */,
-				DB1A4E8D32544BA2B66A6999 /* Features/Check/CheckHubView.swift in Sources */,
-				E9B22559B5374D0A8AC1E695 /* Features/Check/MenuCheckView.swift in Sources */,
-				DE19FC6B119A4344AFC09CA1 /* Features/Check/MultiDietResultCard.swift in Sources */,
-				8BD0D1C6C9374510BF076B2E /* Features/Cook/CookFlows.swift in Sources */,
-				630A2449408943ECA0CEE8E4 /* Features/Guide/GuideHomeView.swift in Sources */,
-				EC37770AC5764B04A352B71E /* Features/Onboarding/OnboardingView.swift in Sources */,
-				2D61E69EC7B64603A7A8E5F7 /* Features/Profile/MoreViews.swift in Sources */,
-				3418D5C3FF3D4ACDA05E2C27 /* Features/Profile/ProfileView.swift in Sources */,
-				6BACDFB9700D49C48E1C7841 /* Features/Shared/CameraPicker.swift in Sources */,
-				F82138499DD34A2D9C963A4D /* Features/Shared/RecipeDetailCard.swift in Sources */,
-				A85991173C0C4659B9AB19F5 /* Models/DietPack.swift in Sources */,
-				2118A6C2F5DE4AE88E0FCE2D /* Services/AppRouter.swift in Sources */,
-				DF173A7E77874394991324D6 /* Services/BarcodeScannerView.swift in Sources */,
-				28DEEBBA3E7D43C8855FB281 /* Services/DietComplianceClient.swift in Sources */,
-				11B3CECB0EC94A7FB217DB25 /* Services/EdgeAPI.swift in Sources */,
-				C81301D1AF294DB88493F27D /* Services/LocalDietEngine.swift in Sources */,
-				E03BA43C7F714ADFB82A18E1 /* Services/OpenFoodFactsClient.swift in Sources */,
-				3EB598C74A7B46FBA492D157 /* Services/PrefsStore.swift in Sources */,
-				340559C7B5CA4A0FA2F72BFA /* Services/RestrictionsFromPrefs.swift in Sources */,
-				BDE34B3E35EE41CCB86D86C9 /* Services/SupabaseClient.swift in Sources */,
+				C93E09E627024D9AA2812D83 /* RecipeBankView.swift in Sources */,
+				5027E2A99C8846C483A096DD /* BarcodeCheckView.swift in Sources */,
+				DB1A4E8D32544BA2B66A6999 /* CheckHubView.swift in Sources */,
+				E9B22559B5374D0A8AC1E695 /* MenuCheckView.swift in Sources */,
+				DE19FC6B119A4344AFC09CA1 /* MultiDietResultCard.swift in Sources */,
+				8BD0D1C6C9374510BF076B2E /* CookFlows.swift in Sources */,
+				630A2449408943ECA0CEE8E4 /* GuideHomeView.swift in Sources */,
+				EC37770AC5764B04A352B71E /* OnboardingView.swift in Sources */,
+				2D61E69EC7B64603A7A8E5F7 /* MoreViews.swift in Sources */,
+				3418D5C3FF3D4ACDA05E2C27 /* ProfileView.swift in Sources */,
+				6BACDFB9700D49C48E1C7841 /* CameraPicker.swift in Sources */,
+				F82138499DD34A2D9C963A4D /* RecipeDetailCard.swift in Sources */,
+				A1B2C3D4E5F6478901234567 /* RecipeExperienceView.swift in Sources */,
+				A85991173C0C4659B9AB19F5 /* DietPack.swift in Sources */,
+				2118A6C2F5DE4AE88E0FCE2D /* AppRouter.swift in Sources */,
+				DF173A7E77874394991324D6 /* BarcodeScannerView.swift in Sources */,
+				28DEEBBA3E7D43C8855FB281 /* DietComplianceClient.swift in Sources */,
+				11B3CECB0EC94A7FB217DB25 /* EdgeAPI.swift in Sources */,
+				C81301D1AF294DB88493F27D /* LocalDietEngine.swift in Sources */,
+				E03BA43C7F714ADFB82A18E1 /* OpenFoodFactsClient.swift in Sources */,
+				3EB598C74A7B46FBA492D157 /* PrefsStore.swift in Sources */,
+				340559C7B5CA4A0FA2F72BFA /* RestrictionsFromPrefs.swift in Sources */,
+				BDE34B3E35EE41CCB86D86C9 /* SupabaseClient.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
+
 /* Begin XCBuildConfiguration section */
 		027988F2706E466E90311B82 /* Debug */ = {
 			isa = XCBuildConfiguration;
@@ -320,26 +332,14 @@
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ENABLE_MODULES = YES;
 				CLANG_ENABLE_OBJC_ARC = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				SDKROOT = iphoneos;
 				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
-				GCC_OPTIMIZATION_LEVEL = 0;
 			};
 			name = Debug;
-		};
-		BD56F03B089C44C883B88CD4 /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ALWAYS_SEARCH_USER_PATHS = NO;
-				CLANG_ENABLE_MODULES = YES;
-				CLANG_ENABLE_OBJC_ARC = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				SDKROOT = iphoneos;
-				SWIFT_COMPILATION_MODE = wholemodule;
-			};
-			name = Release;
 		};
 		316F28D7842847EABFA786CE /* Debug */ = {
 			isa = XCBuildConfiguration;
@@ -347,12 +347,14 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = "";
 				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = U67HW5F63Z;
 				ENABLE_DEBUG_DYLIB = NO;
 				ENABLE_PREVIEWS = NO;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = DruidLoop/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = DruidLoop;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.lifestyle";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -372,18 +374,33 @@
 			};
 			name = Debug;
 		};
+		BD56F03B089C44C883B88CD4 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+			};
+			name = Release;
+		};
 		CBEBB63F8263420C9664C306 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = "";
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = U67HW5F63Z;
 				ENABLE_DEBUG_DYLIB = NO;
 				ENABLE_PREVIEWS = NO;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = DruidLoop/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = DruidLoop;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.lifestyle";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -399,21 +416,22 @@
 			name = Release;
 		};
 /* End XCBuildConfiguration section */
+
 /* Begin XCConfigurationList section */
-		9826EBDA92E246F4B78C3D87 /* Build configuration list for PBXProject "DruidLoop" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				027988F2706E466E90311B82 /* Debug */,
-				BD56F03B089C44C883B88CD4 /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
-		};
 		83E18AFA99FB42F8AD393C04 /* Build configuration list for PBXNativeTarget "DruidLoop" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				316F28D7842847EABFA786CE /* Debug */,
 				CBEBB63F8263420C9664C306 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		9826EBDA92E246F4B78C3D87 /* Build configuration list for PBXProject "DruidLoop" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				027988F2706E466E90311B82 /* Debug */,
+				BD56F03B089C44C883B88CD4 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

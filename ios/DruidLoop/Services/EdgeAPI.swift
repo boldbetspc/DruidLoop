@@ -35,6 +35,74 @@ enum EdgeAPI {
         let instructions: [String]?
         let cookTime: String?
         let difficulty: String?
+        let plating: String?
+        let garnish: String?
+        let finishedLook: String?
+
+        enum CodingKeys: String, CodingKey {
+            case title, description, ingredients, instructions, cookTime, difficulty
+            case plating, garnish, finishedLook, finished_look, time, steps
+        }
+
+        init(
+            title: String,
+            description: String? = nil,
+            ingredients: [String]? = nil,
+            instructions: [String]? = nil,
+            cookTime: String? = nil,
+            difficulty: String? = nil,
+            plating: String? = nil,
+            garnish: String? = nil,
+            finishedLook: String? = nil
+        ) {
+            self.title = title
+            self.description = description
+            self.ingredients = ingredients
+            self.instructions = instructions
+            self.cookTime = cookTime
+            self.difficulty = difficulty
+            self.plating = plating
+            self.garnish = garnish
+            self.finishedLook = finishedLook
+        }
+
+        init(from decoder: Decoder) throws {
+            let c = try decoder.container(keyedBy: CodingKeys.self)
+            title = try c.decode(String.self, forKey: .title)
+            description = try c.decodeIfPresent(String.self, forKey: .description)
+            ingredients = try c.decodeIfPresent([String].self, forKey: .ingredients)
+            if let inst = try c.decodeIfPresent([String].self, forKey: .instructions) {
+                instructions = inst
+            } else {
+                instructions = try c.decodeIfPresent([String].self, forKey: .steps)
+            }
+            if let ct = try c.decodeIfPresent(String.self, forKey: .cookTime) {
+                cookTime = ct
+            } else {
+                cookTime = try c.decodeIfPresent(String.self, forKey: .time)
+            }
+            difficulty = try c.decodeIfPresent(String.self, forKey: .difficulty)
+            plating = try c.decodeIfPresent(String.self, forKey: .plating)
+            garnish = try c.decodeIfPresent(String.self, forKey: .garnish)
+            if let fl = try c.decodeIfPresent(String.self, forKey: .finishedLook) {
+                finishedLook = fl
+            } else {
+                finishedLook = try c.decodeIfPresent(String.self, forKey: .finished_look)
+            }
+        }
+
+        func encode(to encoder: Encoder) throws {
+            var c = encoder.container(keyedBy: CodingKeys.self)
+            try c.encode(title, forKey: .title)
+            try c.encodeIfPresent(description, forKey: .description)
+            try c.encodeIfPresent(ingredients, forKey: .ingredients)
+            try c.encodeIfPresent(instructions, forKey: .instructions)
+            try c.encodeIfPresent(cookTime, forKey: .cookTime)
+            try c.encodeIfPresent(difficulty, forKey: .difficulty)
+            try c.encodeIfPresent(plating, forKey: .plating)
+            try c.encodeIfPresent(garnish, forKey: .garnish)
+            try c.encodeIfPresent(finishedLook, forKey: .finishedLook)
+        }
     }
 
     struct GenerateRecipesResponse: Decodable {
@@ -221,9 +289,12 @@ enum EdgeAPI {
                     title: title,
                     description: dict["description"] as? String,
                     ingredients: dict["ingredients"] as? [String],
-                    instructions: dict["instructions"] as? [String],
+                    instructions: (dict["instructions"] as? [String]) ?? (dict["steps"] as? [String]),
                     cookTime: dict["cookTime"] as? String ?? dict["time"] as? String,
-                    difficulty: dict["difficulty"] as? String
+                    difficulty: dict["difficulty"] as? String,
+                    plating: dict["plating"] as? String,
+                    garnish: dict["garnish"] as? String,
+                    finishedLook: (dict["finishedLook"] as? String) ?? (dict["finished_look"] as? String)
                 )
             }
         }
@@ -329,19 +400,64 @@ enum EdgeAPI {
     }
 
     static func recipeImagery(title: String, description: String?) async throws -> URL? {
-        let data = try await SupabaseClient.shared.invokeRaw(
-            "recipe-imagery-agent",
-            body: [
-                "title": title,
-                "description": description as Any,
-                "style": "plated",
-            ]
+        try await recipeImageryPlated(
+            recipeIdea: title,
+            ingredients: nil,
+            instructions: nil,
+            plating: description,
+            garnish: nil,
+            finishedLook: description,
+            sourcePathway: "photo-to-recipe"
         )
-        if let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
-           let urlStr = (json["imageUrl"] as? String) ?? (json["url"] as? String),
-           let url = URL(string: urlStr) {
-            return url
+    }
+
+    /// Same plated chef-grade engine as Eat Sattvic web (`recipe-imagery-agent`).
+    static func recipeImageryPlated(
+        recipeIdea: String,
+        ingredients: [String]?,
+        instructions: [String]?,
+        plating: String?,
+        garnish: String?,
+        finishedLook: String?,
+        sourcePathway: String
+    ) async throws -> URL? {
+        var body: [String: Any] = [
+            "recipeIdea": recipeIdea,
+            "stage": "plated",
+            "creative": true,
+            "responseFormat": "url",
+            "engine": "openai",
+            "sourcePathway": sourcePathway,
+        ]
+        if let ingredients { body["ingredients"] = ingredients }
+        if let instructions { body["instructions"] = instructions }
+        if let plating { body["plating"] = plating }
+        if let garnish { body["garnish"] = garnish }
+        if let finishedLook { body["finishedLook"] = finishedLook }
+
+        let data = try await SupabaseClient.shared.invokeRaw("recipe-imagery-agent", body: body)
+        if let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any] {
+            if let urlStr = (json["imageUrl"] as? String) ?? (json["url"] as? String),
+               let url = URL(string: urlStr) {
+                return url
+            }
+            // Some responses return data URLs
+            if let b64 = json["imageUrl"] as? String, b64.hasPrefix("data:image") {
+                return URL(string: b64)
+            }
         }
         return nil
+    }
+
+    static func platedImage(for recipe: GeneratedRecipe, pathway: String) async -> URL? {
+        try? await recipeImageryPlated(
+            recipeIdea: recipe.title,
+            ingredients: recipe.ingredients,
+            instructions: recipe.instructions,
+            plating: recipe.plating,
+            garnish: recipe.garnish,
+            finishedLook: recipe.finishedLook ?? recipe.description,
+            sourcePathway: pathway
+        )
     }
 }

@@ -18,7 +18,7 @@ struct GuideHomeView: View {
                 Spacer(minLength: 12)
 
                 VStack(spacing: 20) {
-                    NeuralOrb(size: 96)
+                    DruidEmblem(size: 132)
                         .scaleEffect(appear ? 1 : 0.86)
                         .opacity(appear ? 1 : 0)
 
@@ -64,7 +64,7 @@ struct GuideHomeView: View {
 
                     HeroPathButton(
                         title: "Cook with me",
-                        subtitle: "Photo, voice, fridge, grandma",
+                        subtitle: "Photo, voice, or FridgeBank",
                         symbol: "fork.knife",
                         emphasized: false
                     ) {
@@ -189,41 +189,25 @@ struct CookJourneyView: View {
     var body: some View {
         JourneyScaffold(
             title: "Cook with me",
-            line: "Pick a way to start cooking."
+            line: "Three AI paths — same engines as Eat Sattvic, tuned for iPhone."
         ) {
             JourneyOption(
-                title: "From a photo",
-                subtitle: "Ingredients → recipes + videos",
+                title: "Photo → Recipe",
+                subtitle: "Auto-extract ingredients, recipes, chef plate",
                 symbol: "camera.macro"
             ) { router.open(.cookPhoto) }
 
             JourneyOption(
-                title: "By voice or text",
-                subtitle: "Describe a dish — we co-create",
+                title: "Voice-led Recipe",
+                subtitle: "Speak or type — warm co-create + steps",
                 symbol: "waveform"
             ) { router.open(.cookVoice) }
 
             JourneyOption(
-                title: "From the fridge",
-                subtitle: "List what you have",
+                title: "FridgeBank",
+                subtitle: "Cook from what’s already in the fridge",
                 symbol: "refrigerator.fill"
             ) { router.open(.cookFridge) }
-
-            JourneyOption(
-                title: "Grandma mode",
-                subtitle: "Warm co-create + plated image",
-                symbol: "heart.fill"
-            ) { router.open(.cookGrandma) }
-
-            Button {
-                router.open(.freshness)
-            } label: {
-                Text("Or score fridge freshness first")
-                    .font(.system(.footnote, design: .rounded).weight(.medium))
-                    .foregroundStyle(DL.muted)
-                    .frame(maxWidth: .infinity)
-                    .padding(.top, 8)
-            }
         }
     }
 }
