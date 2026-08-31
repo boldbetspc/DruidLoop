@@ -29,7 +29,10 @@
 	<key>NSMicrophoneUsageDescription</key>
 	<string>DruidLoop can use the mic for voice cooking in a later update.</string>
 	<key>UILaunchScreen</key>
-	<dict/>
+	<dict>
+		<key>UIColorName</key>
+		<string>AccentColor</string>
+	</dict>
 	<key>UISupportedInterfaceOrientations</key>
 	<array>
 		<string>UIInterfaceOrientationPortrait</string>

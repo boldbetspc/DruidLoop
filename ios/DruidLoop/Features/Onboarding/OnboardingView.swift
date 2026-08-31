@@ -6,19 +6,21 @@ struct OnboardingView: View {
 
     var body: some View {
         ZStack {
-            MeshBackdrop()
+            MeshBackdrop(intensity: 0.85)
+
             VStack(spacing: 0) {
-                TabView(selection: $step) {
-                    welcome.tag(0)
-                    hardFloor.tag(1)
-                    packs.tag(2)
+                Group {
+                    switch step {
+                    case 0: welcome
+                    case 1: hardFloor
+                    default: packs
+                    }
                 }
-                .tabViewStyle(.page(indexDisplayMode: .always))
-                .animation(.spring(), value: step)
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
 
                 Button(step < 2 ? "Continue" : "Enter DruidLoop") {
                     if step < 2 {
-                        withAnimation { step += 1 }
+                        withAnimation(.easeInOut(duration: 0.25)) { step += 1 }
                     } else {
                         prefs.completeOnboarding()
                     }
@@ -31,14 +33,14 @@ struct OnboardingView: View {
     }
 
     private var welcome: some View {
-        VStack(spacing: 28) {
+        VStack(spacing: 24) {
             Spacer()
-            NeuralOrb(size: 120)
+            NeuralOrb(size: 110)
             Text("DruidLoop")
-                .font(DL.display)
+                .font(.system(size: 36, weight: .bold, design: .rounded))
                 .foregroundStyle(DL.ink)
             Text("Your diets. One loop.\nAI that checks food and cooks with you — natively on iPhone.")
-                .font(DL.body)
+                .font(.system(.body, design: .rounded))
                 .foregroundStyle(DL.muted)
                 .multilineTextAlignment(.center)
                 .padding(.horizontal, 32)
@@ -47,16 +49,16 @@ struct OnboardingView: View {
     }
 
     private var hardFloor: some View {
-        VStack(spacing: 24) {
+        VStack(spacing: 20) {
             Spacer()
             Image(systemName: "shield.checkered")
-                .font(.system(size: 56))
+                .font(.system(size: 54))
                 .foregroundStyle(DL.accent)
             Text("Always vegetarian")
-                .font(DL.title)
+                .font(.system(.title2, design: .rounded).weight(.semibold))
                 .foregroundStyle(DL.ink)
             Text(AppConfig.hardFloorLine)
-                .font(DL.body)
+                .font(.system(.body, design: .rounded))
                 .foregroundStyle(DL.muted)
                 .multilineTextAlignment(.center)
                 .padding(.horizontal, 28)
@@ -66,13 +68,13 @@ struct OnboardingView: View {
 
     private var packs: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 16) {
+            VStack(alignment: .leading, spacing: 14) {
                 Text("Choose your diets")
-                    .font(DL.title)
+                    .font(.system(.title2, design: .rounded).weight(.semibold))
                     .foregroundStyle(DL.ink)
-                    .padding(.top, 48)
-                Text("Pick one or many. You can change these anytime.")
-                    .font(DL.caption)
+                    .padding(.top, 24)
+                Text("Pick one or many. Change anytime in You.")
+                    .font(.caption)
                     .foregroundStyle(DL.muted)
                 ForEach(DietPackID.allCases) { pack in
                     Button {
@@ -83,8 +85,12 @@ struct OnboardingView: View {
                                 .foregroundStyle(prefs.selected.contains(pack) ? DL.accent : DL.muted)
                                 .frame(width: 28)
                             VStack(alignment: .leading, spacing: 2) {
-                                Text(pack.title).foregroundStyle(DL.ink).font(.headline)
-                                Text(pack.subtitle).font(.caption).foregroundStyle(DL.muted)
+                                Text(pack.title)
+                                    .foregroundStyle(DL.ink)
+                                    .font(.headline)
+                                Text(pack.subtitle)
+                                    .font(.caption)
+                                    .foregroundStyle(DL.muted)
                             }
                             Spacer()
                             Image(systemName: prefs.selected.contains(pack) ? "checkmark.circle.fill" : "circle")

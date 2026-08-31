@@ -62,7 +62,11 @@ final class AuthStore: ObservableObject {
         if let token = UserDefaults.standard.string(forKey: tokenKey), !token.isEmpty {
             isSignedIn = true
             email = UserDefaults.standard.string(forKey: emailKey) ?? ""
-            Task { await SupabaseClient.shared.setAccessToken(token) }
+            // Defer actor hop — never block App init
+            let captured = token
+            Task { @MainActor in
+                await SupabaseClient.shared.setAccessToken(captured)
+            }
         }
     }
 

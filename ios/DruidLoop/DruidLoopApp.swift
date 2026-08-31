@@ -8,11 +8,17 @@ struct DruidLoopApp: App {
 
     var body: some Scene {
         WindowGroup {
-            RootView()
-                .environmentObject(prefs)
-                .environmentObject(router)
-                .environmentObject(auth)
-                .preferredColorScheme(.dark)
+            ZStack {
+                // Guaranteed visible base (avoids white flash / empty root)
+                Color(red: 0.05, green: 0.07, blue: 0.06)
+                    .ignoresSafeArea()
+
+                RootView()
+                    .environmentObject(prefs)
+                    .environmentObject(router)
+                    .environmentObject(auth)
+            }
+            .preferredColorScheme(.dark)
         }
     }
 }
@@ -28,6 +34,5 @@ struct RootView: View {
                 OnboardingView()
             }
         }
-        .animation(.easeInOut(duration: 0.35), value: prefs.hasCompletedOnboarding)
     }
 }

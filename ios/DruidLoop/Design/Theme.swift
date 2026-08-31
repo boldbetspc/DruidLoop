@@ -25,21 +25,17 @@ struct MeshBackdrop: View {
     var body: some View {
         ZStack {
             DL.bg
+            // Soft blobs without huge blur radii (more reliable on Simulator)
             Circle()
-                .fill(DL.accentDeep.opacity(0.45 * intensity))
-                .frame(width: 340, height: 340)
-                .blur(radius: 80)
-                .offset(x: -90, y: -220)
-            Circle()
-                .fill(DL.accent.opacity(0.18 * intensity))
+                .fill(DL.accentDeep.opacity(0.35 * intensity))
                 .frame(width: 280, height: 280)
-                .blur(radius: 70)
-                .offset(x: 120, y: -40)
+                .blur(radius: 40)
+                .offset(x: -80, y: -180)
             Circle()
-                .fill(Color(red: 0.2, green: 0.35, blue: 0.4).opacity(0.35 * intensity))
-                .frame(width: 320, height: 320)
-                .blur(radius: 90)
-                .offset(x: 40, y: 320)
+                .fill(DL.accent.opacity(0.14 * intensity))
+                .frame(width: 240, height: 240)
+                .blur(radius: 36)
+                .offset(x: 100, y: -20)
         }
         .ignoresSafeArea()
     }
